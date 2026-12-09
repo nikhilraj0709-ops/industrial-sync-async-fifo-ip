@@ -208,3 +208,28 @@ FPGA compatibility or bit-identical board regeneration.
 
 See KNOWN_LIMITATIONS.txt for the remaining engineering
 limitations.
+
+## Architecture Diagrams
+
+The following conceptual diagrams illustrate the FIFO
+architecture, clock-domain crossings, reset strategy
+and FPGA validation system.
+
+### 1. Synchronous FIFO Architecture
+
+![Synchronous FIFO](reusable_ip/docs/sync_fifo_architecture.svg)
+
+### 2. Asynchronous FIFO Architecture
+
+![Asynchronous FIFO](reusable_ip/docs/async_fifo_architecture.svg)
+
+### 3. CDC and Reset Engineering
+
+![CDC and Reset](reusable_ip/docs/fifo_cdc_reset_architecture.svg)
+
+### 4. FPGA Hardware Validation Architecture
+
+![FPGA Validation](reusable_ip/docs/fifo_fpga_validation_architecture.svg)
+
+These diagrams are conceptual illustrations, not
+tool-generated synthesized netlist schematics.

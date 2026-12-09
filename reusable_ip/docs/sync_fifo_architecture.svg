@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<path d="M0,0 L0,6 L9,3 Z" fill="#334155"/>
+</marker>
+</defs>
+<rect width="1200" height="700" fill="#f8fafc"/>
+<rect width="1200" height="110" fill="#0f172a"/>
+<text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="white">Parameterized Synchronous FIFO</text>
+<text x="600" y="80" text-anchor="middle" font-family="Arial" font-size="17" fill="#cbd5e1">Single-clock architecture | Registered read interface</text>
+<rect x="60" y="200" width="220" height="100" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="170" y="243" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Write Interface</text>
+<text x="170" y="270" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">wr_en / wr_data</text>
+<rect x="420" y="200" width="360" height="100" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="2"/>
+<text x="600" y="243" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">FIFO Memory</text>
+<text x="600" y="270" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Parameterized width and depth</text>
+<rect x="920" y="200" width="220" height="100" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="1030" y="243" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Read Interface</text>
+<text x="1030" y="270" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">rd_data / rd_valid</text>
+<rect x="60" y="390" width="250" height="100" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="185" y="433" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Write Pointer</text>
+<text x="185" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Explicit pointer wrap</text>
+<rect x="475" y="390" width="250" height="100" rx="12" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
+<text x="600" y="433" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Occupancy Control</text>
+<text x="600" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Accepted read/write count</text>
+<rect x="890" y="390" width="250" height="100" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="1015" y="433" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Read Pointer</text>
+<text x="1015" y="460" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Explicit pointer wrap</text>
+<rect x="375" y="535" width="450" height="75" rx="12" fill="#e0e7ff" stroke="#334155" stroke-width="2"/>
+<text x="600" y="565.5" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Status and Protection</text>
+<text x="600" y="592.5" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Full / Empty / Almost flags / Errors</text>
+<line x1='280' y1='250' x2='420' y2='250' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='780' y1='250' x2='920' y2='250' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='185' y1='390' x2='450' y2='300' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='1015' y1='390' x2='750' y2='300' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='310' y1='440' x2='475' y2='440' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='890' y1='440' x2='725' y2='440' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='600' y1='490' x2='600' y2='535' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1="40" y1="640" x2="1160" y2="640" stroke="#cbd5e1"/>
+<text x="600" y="675" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Nikhil Raj | SystemVerilog FIFO IP | IIIT Bhagalpur</text>
+</svg>

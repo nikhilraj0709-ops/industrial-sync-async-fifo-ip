@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+<path d="M0,0 L0,6 L9,3 Z" fill="#334155"/>
+</marker>
+</defs>
+<rect width="1200" height="700" fill="#f8fafc"/>
+<rect width="1200" height="110" fill="#0f172a"/>
+<text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="white">Complete FPGA Hardware Validation</text>
+<text x="600" y="80" text-anchor="middle" font-family="Arial" font-size="17" fill="#cbd5e1">44 million accepted FIFO operations | 11 successful runs</text>
+<rect x="425" y="140" width="350" height="80" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="600" y="173" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">100 MHz Board Oscillator</text>
+<text x="600" y="200" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Spartan-7 Boolean Board</text>
+<rect x="425" y="250" width="350" height="80" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="600" y="283" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">MMCM and Reset Control</text>
+<text x="600" y="310" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Related 100 MHz / 50 MHz clocks</text>
+<rect x="60" y="370" width="310" height="100" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="2"/>
+<text x="215" y="413" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Synchronous FIFO BIST</text>
+<text x="215" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">100 MHz | Data checking</text>
+<rect x="830" y="370" width="310" height="100" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="2"/>
+<text x="985" y="413" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Asynchronous FIFO BIST</text>
+<text x="985" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">100 MHz / 50 MHz</text>
+<rect x="440" y="370" width="320" height="100" rx="12" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
+<text x="600" y="413" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Board Supervisor</text>
+<text x="600" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">Completion and error monitoring</text>
+<rect x="60" y="535" width="310" height="80" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="215" y="568" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">UART Reporting</text>
+<text x="215" y="595" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">115200 baud / 8N1</text>
+<rect x="440" y="535" width="320" height="80" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="600" y="568" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Counter Snapshot</text>
+<text x="600" y="595" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">CDC-safe status transfer</text>
+<rect x="830" y="535" width="310" height="80" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text x="985" y="568" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#0f172a">Status Display</text>
+<text x="985" y="595" text-anchor="middle" font-family="Arial" font-size="14" fill="#334155">LEDs and seven-segment</text>
+<line x1='600' y1='220' x2='600' y2='250' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='480' y1='330' x2='215' y2='370' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='720' y1='330' x2='985' y2='370' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='370' y1='420' x2='440' y2='420' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='830' y1='420' x2='760' y2='420' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='600' y1='470' x2='600' y2='535' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='440' y1='575' x2='370' y2='575' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1='760' y1='575' x2='830' y2='575' stroke='#334155' stroke-width='2.5' marker-end='url(#arrow)'/>
+<line x1="40" y1="640" x2="1160" y2="640" stroke="#cbd5e1"/>
+<text x="600" y="675" text-anchor="middle" font-family="Arial" font-size="16" fill="#475569">Nikhil Raj | SystemVerilog FIFO IP | IIIT Bhagalpur</text>
+</svg>
