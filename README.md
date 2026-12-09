@@ -1,4 +1,4 @@
-﻿# Industrial-Grade Synchronous and Asynchronous FIFO IP
+# Industrial-Grade Synchronous and Asynchronous FIFO IP
 
 **Author:** Nikhil Raj
 
@@ -185,3 +185,26 @@ Original local engineering evidence is preserved.
 Private paths and generated cache files are excluded
 from public distribution.
 
+## Independent GitHub Checkout Validation
+
+The published repository was independently cloned and
+validated using AMD Vivado 2025.1.
+
+| Verification | Result |
+|---|---:|
+| Downloaded source files verified | 80/80 |
+| Reference RTL synthesis modules | 3/3 PASS |
+| Synchronous FIFO functional checks | 103,185 |
+| Asynchronous FIFO functional checks | 123,039 |
+| Total functional check executions | 226,224 |
+| Functional errors | 0 |
+| Pre/post simulation source integrity | PASS |
+| Downloaded FPGA bitstream integrity | PASS |
+
+These results demonstrate reference source-build and
+functional-simulation reproducibility for the tested
+Vivado configuration. They do not establish universal
+FPGA compatibility or bit-identical board regeneration.
+
+See KNOWN_LIMITATIONS.txt for the remaining engineering
+limitations.

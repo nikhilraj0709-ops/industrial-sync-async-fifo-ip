@@ -90,3 +90,5 @@ Thumbs.db
 *.key
 # Preserve validated FPGA bitstream
 !/hardware/spartan7/bitstream/fifo_boolean_top_lab_candidate.bit
+dfx_runtime.txt
+/reusable_ip/examples/
