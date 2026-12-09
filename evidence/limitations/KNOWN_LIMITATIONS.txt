@@ -1,0 +1,15 @@
+FIFO IP - RELEASE STAGING LIMITATIONS
+
+1. Original FPGA hardware build passed validation.
+2. ILA-enhanced candidate did not close hold timing.
+3. Final ILA hold slack: -0.030 ns.
+4. ILA candidate is excluded from the verified release.
+5. Seven-segment digit ordering correction is pending.
+6. SDF functional startup failure remains unresolved.
+7. Formal verification is deferred.
+8. Active-traffic physical reset testing is pending.
+9. Independent external hardware payload scoreboard
+   has not been implemented.
+10. Clean source rebuild and reusable IP packaging
+    remain pending.
+11. This directory is a staging copy, not a final release.

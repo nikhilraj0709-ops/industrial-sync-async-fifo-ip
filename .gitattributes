@@ -1,0 +1,5 @@
+# Preserve original verified file bytes.
+* -text
+
+# FPGA bitstreams are binary.
+*.bit binary

@@ -1,0 +1,79 @@
+INDUSTRIAL SYNCHRONOUS AND ASYNCHRONOUS FIFO IP
+Author: Nikhil Raj
+Release: v1.0.0 (candidate)
+
+KNOWN LIMITATIONS AND QUALIFICATION SCOPE
+=========================================
+
+1. FORMAL VERIFICATION
+Formal property verification has been deferred.
+Simulation and assertion results do not constitute formal proof.
+
+2. SDF TIMING SIMULATION
+Post-route functional simulation passed.
+SDF-annotated startup behavior remains unresolved.
+Full timing simulation sign-off is not claimed.
+
+3. OPTIONAL ILA DEBUG BUILD
+The optional ILA implementation did not achieve hold closure.
+It is excluded from the validated hardware release.
+
+4. HARDWARE VALIDATION
+The Spartan-7 Boolean board completed 11 successful test runs.
+The accumulated accepted write/read operation count is 44 million.
+The asynchronous FIFO completed 11 million internal data comparisons.
+Hardware UART reports were verified by the host.
+An independent external payload scoreboard was not implemented.
+
+5. HARDWARE RESET VALIDATION
+Ten manual resets after completed test runs passed.
+Physical reset during active traffic has not been qualified.
+
+6. CLOCK CONFIGURATION
+Board clocks are generated from a common oscillator using an MMCM.
+Independent physical oscillator operation was not tested on hardware.
+
+7. PORTABLE CDC CONSTRAINTS
+The portable constraint script was validated for the reference
+16-bit, depth-32 reset-safe FIFO configuration.
+Reference clock frequencies are 100 MHz and 50 MHz.
+Different parameters, memory mappings, FPGA families and hierarchy
+optimizations require additional integration validation.
+
+8. SYNCHRONOUS FIFO IP CUSTOMIZATION
+COUNT_WIDTH must be explicitly configured as clog2(DEPTH+1).
+ALMOST_FULL_LEVEL and ALMOST_EMPTY_LEVEL must be configured
+within the supported ranges.
+Automatic occupancy-width customization is deferred.
+
+9. ASYNCHRONOUS FIFO RESET CONTRACT
+Coordinated reset is required.
+Independent reset of one active FIFO domain is not supported
+as a guaranteed data-preserving operation.
+Reset discards queued data.
+
+10. BOARD DISPLAY
+The validated bitstream has reversed seven-segment digit ordering.
+The display orientation correction is not hardware-qualified.
+
+11. PHYSICAL IMPLEMENTATION
+The validated board implementation achieved setup and hold closure.
+A residual startup reset methodology warning remains documented.
+Standalone packaged IP timing does not establish complete
+external system I/O timing qualification.
+
+12. RELEASE SCOPE
+This release is intended for engineering evaluation, education,
+portfolio demonstration and further system integration.
+Unrestricted production or safety-critical qualification
+is not claimed.
+
+13. REPRODUCIBILITY
+Fresh synthesis from the release source passed in Vivado 2025.1.
+Independent GitHub checkout validation remains pending
+until repository publication and verification.
+
+14. BITSTREAM
+The supplied bitstream targets the Spartan-7 Boolean board.
+Other boards require appropriate constraints and implementation.
+The hardware test used volatile JTAG programming.

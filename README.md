@@ -1,0 +1,187 @@
+﻿# Industrial-Grade Synchronous and Asynchronous FIFO IP
+
+**Author:** Nikhil Raj
+
+**Language:** SystemVerilog
+
+**Tools:** AMD Vivado 2025.1, XSim
+
+**Hardware:** Spartan-7 Boolean Board
+
+**FPGA:** xc7s50csga324-1
+
+## Overview
+
+Reusable parameterized synchronous and asynchronous FIFO IP
+with Gray-coded pointer synchronization, coordinated reset,
+assertion-based verification, CDC constraints, Vivado IP
+packaging and actual FPGA hardware validation.
+
+## Key Features
+
+- Parameterized data width and FIFO depth
+- Synchronous FIFO with occupancy monitoring
+- Configurable almost-full and almost-empty thresholds
+- Non-power-of-two synchronous FIFO depths
+- Simultaneous read and write operations
+- Full-state replacement support
+- Asynchronous FIFO with Gray-coded pointers
+- Two-stage CDC synchronizers
+- Reset-safe asynchronous FIFO wrapper
+- Overflow and underflow detection
+- Registered read-data interface
+- Portable synthesis automation
+- Reusable Vivado IP packages
+- On-chip BIST and UART reporting
+
+## Verification Results
+
+| Verification | Result |
+|---|---:|
+| Synchronous parameter configurations | 10/10 PASS |
+| Asynchronous parameter configurations | 8/8 PASS |
+| Synchronous assertions activated | 18/18 |
+| Asynchronous assertions activated | 16/16 |
+| Packaged IP functional checks | 635,201 |
+| Packaged IP functional errors | 0 |
+| Packaged IP data comparisons | 65,000 |
+| Packaged IP reset tests | 21 |
+| Fresh source synthesis | 3/3 PASS |
+| Portable CDC endpoints per hierarchy | 30/30 |
+
+## Actual FPGA Hardware Results
+
+| Metric | Result |
+|---|---:|
+| Successful hardware runs | 11/11 |
+| Accepted FIFO write/read operations | 44,000,000 |
+| Asynchronous internal data comparisons | 11,000,000 |
+| Completed-run manual reset tests | 10/10 |
+| Host UART field checks | 209/209 |
+
+Hardware results were obtained using on-chip BIST
+and host-side UART report verification.
+
+## Physical Implementation
+
+| Metric | Result |
+|---|---:|
+| Setup slack | +2.193 ns |
+| Hold slack | +0.050 ns |
+| Total negative slack | 0 ns |
+| Total hold slack | 0 ns |
+| DRC violations | 0 |
+| Routing errors | 0 |
+| LUTs | 1,301 |
+| Flip-flops | 2,147 |
+
+## Repository Structure
+
+- reusable_ip/rtl : Production FIFO RTL
+- reusable_ip/verification : Testbenches and assertions
+- reusable_ip/constraints : Portable CDC constraints
+- reusable_ip/scripts : Build automation
+- reusable_ip/ip : Vivado IP packages
+- reusable_ip/reports : Verification evidence
+- reusable_ip/docs : Technical documentation
+- hardware : Spartan-7 board implementation
+- evidence : Actual hardware validation results
+
+## Vivado IP Integration
+
+Add reusable_ip/ip to the Vivado IP repository paths.
+Refresh the IP Catalog and select the required FIFO.
+Configure parameters and generate output products.
+Apply and validate constraints for the target design.
+
+For the synchronous packaged IP, explicitly configure
+COUNT_WIDTH as ceil(log2(DEPTH+1)) and adjust thresholds.
+
+## Hardware Demonstration
+
+The supplied bitstream targets the Spartan-7 Boolean board.
+
+UART configuration: 115200 baud, 8N1, no flow control.
+
+Other FPGA boards require their own constraints,
+implementation and hardware validation.
+
+## Qualification Scope
+
+Formal verification, SDF startup closure and optional
+ILA timing closure remain outside the qualified scope.
+
+The 44 million operation count includes accepted writes
+and reads, not independent external payload comparisons.
+
+See KNOWN_LIMITATIONS.txt for complete limitations.
+
+## Author
+
+Nikhil Raj
+
+GitHub: https://github.com/nikhilraj0709-ops
+
+## License
+
+Pending author approval.
+
+## Technical Documentation
+
+- [Architecture](reusable_ip/docs/ARCHITECTURE.md)
+- [Integration Guide](reusable_ip/docs/INTEGRATION_GUIDE.md)
+- [Verification Guide](reusable_ip/docs/VERIFICATION_GUIDE.md)
+- [Known Limitations](KNOWN_LIMITATIONS.txt)
+
+## Reproducing the Results
+
+### Requirements
+
+- AMD Vivado 2025.1
+- Spartan-7 device support
+- XSim simulator
+- Windows PowerShell
+
+### Portable Source Build
+
+Run from the repository root:
+
+    & ".\reusable_ip\scripts\synthesis\build_fifo.ps1"
+
+Review the build script parameters for the local
+Vivado installation path.
+
+### Reference Functional Simulation
+
+Run from the repository root:
+
+    & ".\reusable_ip\scripts\simulation\run_fifo_regression.ps1" -VivadoBin "C:\Path\To\Vivado\bin" -Test all
+
+Expected reference results:
+
+| Test | Checks | Errors |
+|---|---:|---:|
+| Synchronous FIFO | 103185 | 0 |
+| Asynchronous FIFO | 123039 | 0 |
+| Total | 226224 | 0 |
+
+Both reference regressions passed through interactive
+PowerShell execution.
+
+Standalone PS1 execution was blocked by the local
+Windows execution policy and remains unvalidated.
+
+Do not weaken system security settings to run scripts.
+
+### Release Qualification
+
+The supplied hardware bitstream completed 11 successful
+FPGA runs and 44 million accepted write/read operations.
+
+Independent clean repository checkout validation
+remains pending.
+
+Original local engineering evidence is preserved.
+Private paths and generated cache files are excluded
+from public distribution.
+
