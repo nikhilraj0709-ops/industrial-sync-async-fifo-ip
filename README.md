@@ -326,3 +326,19 @@ Display readings alone do not establish a test PASS.
 - [Engineering verification reports](evidence/engineering_v1_1/VERIFICATION_RESULTS.md)
 
 <!-- FIFO_VISUAL_EVIDENCE_END -->
+
+<!-- FIFO_VIDEO_EVIDENCE_START -->
+
+## Actual FPGA Hardware Demonstration Videos
+
+Two original FPGA hardware demonstration recordings
+are available below.
+
+| Demonstration | Video |
+|---|---|
+| FPGA Hardware Demonstration 01 | [Watch Video 01](evidence/visual_validation/hardware_demonstration/fifo_fpga_demonstration_01.mp4) |
+| FPGA Hardware Demonstration 02 | [Watch Video 02](evidence/visual_validation/hardware_demonstration/fifo_fpga_demonstration_02.mp4) |
+
+[Video documentation and integrity manifest](evidence/visual_validation/hardware_demonstration/README.md)
+
+<!-- FIFO_VIDEO_EVIDENCE_END -->

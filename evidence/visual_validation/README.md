@@ -1,4 +1,4 @@
-﻿# FIFO Visual Verification Evidence
+# FIFO Visual Verification Evidence
 
 ## Evidence Overview
 
@@ -276,3 +276,18 @@ do not establish an individual test PASS.
 
 ![Spartan-7 board observation: display 0000 0000](fpga_board/71_fpga_display_0000_0000.webp)
 
+<!-- FIFO_VIDEO_EVIDENCE_START -->
+
+## Actual FPGA Hardware Demonstration Videos
+
+Two original FPGA hardware demonstration recordings
+are available below.
+
+| Demonstration | Video |
+|---|---|
+| FPGA Hardware Demonstration 01 | [Watch Video 01](hardware_demonstration/fifo_fpga_demonstration_01.mp4) |
+| FPGA Hardware Demonstration 02 | [Watch Video 02](hardware_demonstration/fifo_fpga_demonstration_02.mp4) |
+
+[Video documentation and integrity manifest](hardware_demonstration/README.md)
+
+<!-- FIFO_VIDEO_EVIDENCE_END -->
