@@ -113,3 +113,13 @@ All selected screenshots and waveform databases are byte-for-byte copies of thei
 - SDF-annotated timing simulation is not claimed as completed.
 - No production RTL, UVM source or FPGA bitstream was modified for this gallery.
 - No additional FPGA validation is claimed.
+
+## Offline Waveform Database Qualification
+
+All four WDB files were successfully reopened and manually inspected in Vivado 2025.1.
+
+- [Reopening instructions](offline_qualification/README.md)
+- [Technical qualification report](offline_qualification/U12_OFFLINE_WDB_QUALIFICATION.md)
+- [Verification records](offline_qualification/U12_offline_wdb_verification.csv)
+- [Final qualification summary](offline_qualification/U12_final_summary.txt)
+- [SHA256 evidence manifest](offline_qualification/U12_evidence_manifest.csv)

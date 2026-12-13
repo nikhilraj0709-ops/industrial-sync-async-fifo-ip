@@ -409,3 +409,23 @@ integrity manifest.
 
 These representative captures supplement the
 qualification reports published in release v1.2.0.
+
+## Offline UVM Waveform Database Qualification
+
+All four archived XSim waveform databases were manually reopened and inspected using AMD Vivado 2025.1.
+
+| Waveform database | Offline reopening |
+|---|---|
+| U06 Synchronous FIFO Functional | PASS |
+| U07 Asynchronous FIFO Functional | PASS |
+| U09 Synchronous FIFO Reset Stress | PASS |
+| U09 Asynchronous FIFO Reset Recovery | PASS |
+
+- [Waveform gallery](evidence/uvm_visual/README.md)
+- [Offline reopening guide](evidence/uvm_visual/offline_qualification/README.md)
+- [Offline qualification report](evidence/uvm_visual/offline_qualification/U12_OFFLINE_WDB_QUALIFICATION.md)
+- [Verification records](evidence/uvm_visual/offline_qualification/U12_offline_wdb_verification.csv)
+
+Offline waveform inspection is separate from regression execution.
+No production RTL, UVM source or FPGA bitstream was modified.
+Formal verification remains deferred and SDF timing simulation remains incomplete.
