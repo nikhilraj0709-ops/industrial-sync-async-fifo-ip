@@ -378,3 +378,34 @@ are separate metrics.
 Formal verification is deferred. Existing SDF timing
 simulation limitations remain documented. The project
 is not represented as commercially production-certified IP.
+
+## UVM Visual Verification Evidence
+
+The UVM 1.2 verification environment is supported by
+selected simulation waveforms and original XSim
+waveform databases.
+
+### Synchronous FIFO
+
+![Synchronous FIFO functional overview](evidence/uvm_visual/waveforms/01_U06_Sync_FIFO_Functional_Overview.png)
+
+### Asynchronous FIFO
+
+![Asynchronous FIFO dual-clock operation](evidence/uvm_visual/waveforms/04_U07_Async_FIFO_Dual_Clock_Operation.png)
+
+### Gray-Code CDC Synchronization
+
+![Two-stage CDC synchronization](evidence/uvm_visual/waveforms/08_U07_Two_Stage_CDC_Synchronization.png)
+
+### Reset-Stress Verification
+
+![Asynchronous FIFO reset synchronization](evidence/uvm_visual/waveforms/10_U09_Async_FIFO_Reset_Synchronization.png)
+
+[View the complete UVM visual evidence gallery](evidence/uvm_visual/README.md)
+
+The gallery includes 11 selected screenshots, four
+original WDB files, technical captions and a SHA-256
+integrity manifest.
+
+These representative captures supplement the
+qualification reports published in release v1.2.0.
