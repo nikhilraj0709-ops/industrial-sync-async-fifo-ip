@@ -266,3 +266,63 @@ experimental ILA hold closure and additional hardware
 qualification remain separate engineering milestones.
 
 <!-- ENGINEERING_V1_1_END -->
+
+<!-- FIFO_VISUAL_EVIDENCE_START -->
+
+## Visual Verification and FPGA Validation
+
+The visual evidence collection contains 65
+SHA-256 verified captures:
+
+- 20 Vivado simulation screenshots.
+- 45 actual Spartan-7 FPGA board photographs.
+
+### Synchronous FIFO Functional Verification
+
+![Synchronous FIFO waveform](evidence/visual_validation/simulation/00_sync_fifo_functional_waveform_01.webp)
+
+### Synchronous FIFO Assertion Results
+
+![Synchronous FIFO verification](evidence/visual_validation/simulation/07_sync_fifo_verification_summary.webp)
+
+### Asynchronous FIFO Functional Verification
+
+![Asynchronous FIFO waveform](evidence/visual_validation/simulation/08_async_fifo_functional_waveform_01.webp)
+
+### Asynchronous FIFO Verification Summary
+
+![Asynchronous FIFO results](evidence/visual_validation/simulation/12_async_fifo_verification_summary.webp)
+
+### Asynchronous FIFO Assertions
+
+![Asynchronous FIFO assertions](evidence/visual_validation/simulation/15_async_fifo_assertion_results.webp)
+
+### Reset Synchronization
+
+![Reset synchronizer waveform](evidence/visual_validation/simulation/16_reset_synchronizer_waveform_01.webp)
+
+### Actual Spartan-7 FPGA Hardware
+
+![Physical FPGA board](evidence/visual_validation/fpga_board/33_fpga_physical_board_setup.webp)
+
+### Manual FIFO Hardware Observations
+
+| Board observation | Photograph |
+|---|---|
+| Display 0000 0001 | ![Observation](evidence/visual_validation/fpga_board/25_fpga_display_0000_0001.webp) |
+| Display 0000 0010 | ![Observation](evidence/visual_validation/fpga_board/32_fpga_display_0000_0010.webp) |
+| Display 00FF 000F | ![Observation](evidence/visual_validation/fpga_board/36_fpga_display_00FF_000F.webp) |
+| Display 007E 0000 | ![Observation](evidence/visual_validation/fpga_board/57_fpga_display_007E_0000_status_leds.webp) |
+
+Photographs include intermediate diagnostic states.
+Display readings alone do not establish a test PASS.
+
+### Complete Visual Evidence
+
+- [Full gallery - all 65 images](evidence/visual_validation/README.md)
+- [Simulation screenshots](evidence/visual_validation/simulation/)
+- [FPGA board photographs](evidence/visual_validation/fpga_board/)
+- [Image integrity manifest](evidence/visual_validation/manifest.csv)
+- [Engineering verification reports](evidence/engineering_v1_1/VERIFICATION_RESULTS.md)
+
+<!-- FIFO_VISUAL_EVIDENCE_END -->
