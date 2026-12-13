@@ -1,0 +1,4 @@
+  CREATE_STREAM @0 {NAME:wdirect T:Transactions SCOPE:uvm_test_top.wseqr STREAM:738}
+  CREATE_STREAM @0 {NAME:rdirect T:Transactions SCOPE:uvm_test_top.rseqr STREAM:741}
+  CREATE_STREAM @7224000 {NAME:wrandom T:Transactions SCOPE:uvm_test_top.wseqr STREAM:2837}
+  CREATE_STREAM @7224000 {NAME:rrandom T:Transactions SCOPE:uvm_test_top.rseqr STREAM:2839}

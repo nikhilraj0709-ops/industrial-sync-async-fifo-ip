@@ -1,0 +1,12 @@
+  CREATE_STREAM @235000 {NAME:drain_seq T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:1523}
+  CREATE_STREAM @285000 {NAME:fill_seq T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:1619}
+  CREATE_STREAM @52165000 {NAME:random_write T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:103705}
+  CREATE_STREAM @52165000 {NAME:random_read T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:103707}
+  CREATE_STREAM @235000 {NAME:drain_seq T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:1523}
+  CREATE_STREAM @285000 {NAME:fill_seq T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:1619}
+  CREATE_STREAM @52165000 {NAME:random_write T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:103705}
+  CREATE_STREAM @52165000 {NAME:random_read T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:103707}
+  CREATE_STREAM @235000 {NAME:drain_seq T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:1523}
+  CREATE_STREAM @285000 {NAME:fill_seq T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:1619}
+  CREATE_STREAM @52165000 {NAME:random_write T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:103705}
+  CREATE_STREAM @52165000 {NAME:random_read T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:103707}

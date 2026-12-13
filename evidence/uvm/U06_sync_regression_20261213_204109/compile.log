@@ -1,0 +1,20 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_uvm_cfg_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_write_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_read_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_sync_status_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_reset_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_uvm_item_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/stimulus/fifo_uvm_sequencer_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/stimulus/fifo_uvm_sequence_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/stimulus/fifo_uvm_driver_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/checking/fifo_uvm_monitor_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/checking/fifo_uvm_scoreboard_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/rtl/fifo/sync_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_agent_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_env_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_virtual_sequence_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/regression/fifo_uvm_fast_driver_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/regression/fifo_uvm_sync_regression_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/regression/fifo_u06_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_u06_tb

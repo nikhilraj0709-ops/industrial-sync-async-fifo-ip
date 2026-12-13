@@ -1,0 +1,15 @@
+U06 uses original production synchronous FIFO RTL.
+U03 baseline drivers remain unchanged.
+Extended drivers are selected through UVM factory overrides.
+Five explicit simulation seeds are requested.
+Random-dependent result diversity is checked.
+Maximum throughput is measured by consecutive request cycles.
+Full replacement is checked by the independent scoreboard.
+64 fill/drain rounds are executed per seed.
+The tested configuration is DATA_WIDTH=8 and DEPTH=16.
+Check counts are cumulative executions, not unique tests.
+Native functional coverage qualification remains for U08.
+Mid-transaction reset recovery remains for U09.
+Async FIFO UVM qualification remains for U07.
+Formal verification remains deferred.
+No FPGA programming or GitHub changes performed.

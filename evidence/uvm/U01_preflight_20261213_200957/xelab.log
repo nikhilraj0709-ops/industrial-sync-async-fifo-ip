@@ -1,0 +1,16 @@
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe -L uvm fifo_uvm_smoke_tb -s fifo_uvm_smoke_snapshot 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+ERROR: [XSIM 43-4100] "D:/Industrial_FIFO_Project/results/uvm/U01_preflight_20261213_200957/fifo_uvm_smoke_tb.sv" Line 3. Module fifo_uvm_smoke_pkg has a timescale but at least one module in design doesn't have timescale.
+ERROR: [XSIM 43-4100] "D:/Industrial_FIFO_Project/results/uvm/U01_preflight_20261213_200957/fifo_uvm_smoke_tb.sv" Line 3. Module fifo_uvm_smoke_pkg has a timescale but at least one module in design doesn't have timescale.
+ERROR: [XSIM 43-4100] "D:/Industrial_FIFO_Project/results/uvm/U01_preflight_20261213_200957/fifo_uvm_smoke_tb.sv" Line 57. Module fifo_uvm_smoke_tb has a timescale but at least one module in design doesn't have timescale.
+ERROR: [XSIM 43-4100] "D:/Industrial_FIFO_Project/results/uvm/U01_preflight_20261213_200957/fifo_uvm_smoke_tb.sv" Line 57. Module fifo_uvm_smoke_tb has a timescale but at least one module in design doesn't have timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps

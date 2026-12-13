@@ -1,0 +1,562 @@
+
+========================================
+FILE: rtl\common\reset_synchronizer.sv
+========================================
+`timescale 1ns/1ps
+
+module reset_synchronizer #(
+    parameter int STAGES = 2
+)(
+    input  logic clk,
+    input  logic arst_n,
+    output logic srst_n
+);
+
+    initial begin
+
+        if (STAGES < 2)
+            $fatal(1,"STAGES must be >= 2");
+
+    end
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
+    logic [STAGES-1:0] sync_ff;
+
+    always_ff @(posedge clk or negedge arst_n) begin
+
+        if (!arst_n)
+            sync_ff <= '0;
+        else
+            sync_ff <= (sync_ff << 1) | 1'b1;
+
+    end
+
+    assign srst_n = sync_ff[STAGES-1];
+
+endmodule
+
+========================================
+FILE: rtl\fifo\sync_fifo.sv
+========================================
+`timescale 1ns/1ps
+
+module sync_fifo #(
+    parameter int DATA_WIDTH = 8,
+    parameter int DEPTH = 16,
+    parameter int ALMOST_FULL_LEVEL = DEPTH-1,
+    parameter int ALMOST_EMPTY_LEVEL = 1,
+    localparam int PTR_WIDTH =
+        (DEPTH > 1) ? $clog2(DEPTH) : 1,
+    localparam int COUNT_WIDTH =
+        $clog2(DEPTH+1)
+)(
+    input  logic clk,
+    input  logic rst_n,
+
+    input  logic wr_en,
+    input  logic [DATA_WIDTH-1:0] wr_data,
+
+    input  logic rd_en,
+    output logic [DATA_WIDTH-1:0] rd_data,
+    output logic rd_valid,
+
+    output logic full,
+    output logic empty,
+    output logic almost_full,
+    output logic almost_empty,
+
+    output logic overflow,
+    output logic underflow,
+
+    output logic [COUNT_WIDTH-1:0] occupancy
+);
+
+    logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
+
+    logic [PTR_WIDTH-1:0] wr_ptr;
+    logic [PTR_WIDTH-1:0] rd_ptr;
+
+    logic wr_accept;
+    logic rd_accept;
+
+    initial begin
+        if (DATA_WIDTH < 1)
+            $fatal(1, "Invalid DATA_WIDTH");
+
+        if (DEPTH < 2)
+            $fatal(1, "DEPTH must be >= 2");
+
+        if (ALMOST_FULL_LEVEL < 1 ||
+            ALMOST_FULL_LEVEL > DEPTH)
+            $fatal(1, "Invalid almost full level");
+
+        if (ALMOST_EMPTY_LEVEL < 0 ||
+            ALMOST_EMPTY_LEVEL >= DEPTH)
+            $fatal(1, "Invalid almost empty level");
+    end
+
+    assign full =
+        (occupancy == COUNT_WIDTH'(DEPTH));
+
+    assign empty =
+        (occupancy == 0);
+
+    assign almost_full =
+        (occupancy >=
+         COUNT_WIDTH'(ALMOST_FULL_LEVEL));
+
+    assign almost_empty =
+        (occupancy <=
+         COUNT_WIDTH'(ALMOST_EMPTY_LEVEL));
+
+    assign rd_accept = rd_en && !empty;
+
+    assign wr_accept =
+        wr_en && (!full || rd_accept);
+
+    always_ff @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            wr_ptr    <= '0;
+            rd_ptr    <= '0;
+            occupancy <= '0;
+
+            rd_data   <= '0;
+            rd_valid  <= 1'b0;
+
+            overflow  <= 1'b0;
+            underflow <= 1'b0;
+
+        end else begin
+
+            rd_valid  <= rd_accept;
+            overflow  <= wr_en && !wr_accept;
+            underflow <= rd_en && !rd_accept;
+
+            if (wr_accept) begin
+
+                mem[wr_ptr] <= wr_data;
+
+                if (wr_ptr == PTR_WIDTH'(DEPTH-1))
+                    wr_ptr <= '0;
+                else
+                    wr_ptr <= wr_ptr + 1'b1;
+
+            end
+
+            if (rd_accept) begin
+
+                rd_data <= mem[rd_ptr];
+
+                if (rd_ptr == PTR_WIDTH'(DEPTH-1))
+                    rd_ptr <= '0;
+                else
+                    rd_ptr <= rd_ptr + 1'b1;
+
+            end
+
+            case ({wr_accept, rd_accept})
+
+                2'b10:
+                    occupancy <= occupancy + 1'b1;
+
+                2'b01:
+                    occupancy <= occupancy - 1'b1;
+
+                default:
+                    occupancy <= occupancy;
+
+            endcase
+
+        end
+
+    end
+
+endmodule
+
+========================================
+FILE: rtl\fifo\async_fifo.sv
+========================================
+`timescale 1ns/1ps
+
+module async_fifo #(
+    parameter int DATA_WIDTH = 8,
+    parameter int DEPTH = 16,
+
+    localparam int ADDR_WIDTH = $clog2(DEPTH),
+    localparam int PTR_WIDTH = ADDR_WIDTH + 1
+)(
+    // Write clock domain
+    input  logic                  wr_clk,
+    input  logic                  wr_rst_n,
+    input  logic                  wr_en,
+    input  logic [DATA_WIDTH-1:0] wr_data,
+
+    output logic                  full,
+    output logic                  overflow,
+
+    // Read clock domain
+    input  logic                  rd_clk,
+    input  logic                  rd_rst_n,
+    input  logic                  rd_en,
+
+    output logic [DATA_WIDTH-1:0] rd_data,
+    output logic                  rd_valid,
+    output logic                  empty,
+    output logic                  underflow
+);
+
+    // Parameter validation
+
+    initial begin
+
+        if (DATA_WIDTH < 1)
+            $fatal(1, "Invalid DATA_WIDTH");
+
+        if (DEPTH < 4)
+            $fatal(1, "DEPTH must be >= 4");
+
+        if ((DEPTH & (DEPTH-1)) != 0)
+            $fatal(1, "DEPTH must be a power of two");
+
+    end
+
+    // Dual-clock memory
+
+    logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
+
+    // Local binary and Gray-code pointers
+
+    logic [PTR_WIDTH-1:0] wr_bin;
+    logic [PTR_WIDTH-1:0] wr_gray;
+
+    logic [PTR_WIDTH-1:0] rd_bin;
+    logic [PTR_WIDTH-1:0] rd_gray;
+
+    logic [PTR_WIDTH-1:0] wr_bin_next;
+    logic [PTR_WIDTH-1:0] wr_gray_next;
+
+    logic [PTR_WIDTH-1:0] rd_bin_next;
+    logic [PTR_WIDTH-1:0] rd_gray_next;
+
+    // Read pointer synchronization
+    // into the write clock domain
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] rd_gray_sync1;
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] rd_gray_sync2;
+
+    // Write pointer synchronization
+    // into the read clock domain
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] wr_gray_sync1;
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] wr_gray_sync2;
+
+    logic wr_accept;
+    logic rd_accept;
+
+    logic full_next;
+    logic empty_next;
+
+    // Accepted transactions
+
+    assign wr_accept = wr_en && !full;
+
+    assign rd_accept = rd_en && !empty;
+
+    // Binary-to-Gray conversion
+
+    function automatic logic [PTR_WIDTH-1:0]
+        bin_to_gray(
+            input logic [PTR_WIDTH-1:0] value
+        );
+
+        return (value >> 1) ^ value;
+
+    endfunction
+
+    // Next pointer computation
+
+    assign wr_bin_next =
+        wr_bin + PTR_WIDTH'(wr_accept);
+
+    assign rd_bin_next =
+        rd_bin + PTR_WIDTH'(rd_accept);
+
+    assign wr_gray_next =
+        bin_to_gray(wr_bin_next);
+
+    assign rd_gray_next =
+        bin_to_gray(rd_bin_next);
+
+    // Full detection:
+    // invert the two most significant Gray bits
+
+    assign full_next = (
+        wr_gray_next ==
+        {
+            ~rd_gray_sync2[PTR_WIDTH-1:PTR_WIDTH-2],
+             rd_gray_sync2[PTR_WIDTH-3:0]
+        }
+    );
+
+    // Empty detection
+
+    assign empty_next =
+        (rd_gray_next == wr_gray_sync2);
+
+    // Write-domain pointer and status registers
+
+    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+
+        if (!wr_rst_n) begin
+
+            wr_bin   <= '0;
+            wr_gray  <= '0;
+            full     <= 1'b0;
+            overflow <= 1'b0;
+
+        end else begin
+
+            wr_bin   <= wr_bin_next;
+            wr_gray  <= wr_gray_next;
+            full     <= full_next;
+
+            overflow <= wr_en && !wr_accept;
+
+        end
+
+    end
+
+    // Memory write port
+    // No reset on memory contents
+
+    always_ff @(posedge wr_clk) begin
+
+        if (wr_rst_n && wr_accept)
+
+            mem[wr_bin[ADDR_WIDTH-1:0]]
+                <= wr_data;
+
+    end
+
+    // Read-domain pointer and status registers
+
+    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+
+        if (!rd_rst_n) begin
+
+            rd_bin    <= '0;
+            rd_gray   <= '0;
+            empty     <= 1'b1;
+            rd_valid  <= 1'b0;
+            underflow <= 1'b0;
+
+        end else begin
+
+            rd_bin    <= rd_bin_next;
+            rd_gray   <= rd_gray_next;
+            empty     <= empty_next;
+
+            rd_valid  <= rd_accept;
+
+            underflow <= rd_en && !rd_accept;
+
+        end
+
+    end
+
+    // Registered memory read port
+
+    always_ff @(posedge rd_clk) begin
+
+        if (!rd_rst_n)
+
+            rd_data <= '0;
+
+        else if (rd_accept)
+
+            rd_data <=
+                mem[rd_bin[ADDR_WIDTH-1:0]];
+
+    end
+
+    // Read pointer CDC synchronizer
+
+    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+
+        if (!wr_rst_n) begin
+
+            rd_gray_sync1 <= '0;
+            rd_gray_sync2 <= '0;
+
+        end else begin
+
+            rd_gray_sync1 <= rd_gray;
+            rd_gray_sync2 <= rd_gray_sync1;
+
+        end
+
+    end
+
+    // Write pointer CDC synchronizer
+
+    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+
+        if (!rd_rst_n) begin
+
+            wr_gray_sync1 <= '0;
+            wr_gray_sync2 <= '0;
+
+        end else begin
+
+            wr_gray_sync1 <= wr_gray;
+            wr_gray_sync2 <= wr_gray_sync1;
+
+        end
+
+    end
+
+endmodule
+
+========================================
+FILE: rtl\fifo\async_fifo_reset_safe.sv
+========================================
+`timescale 1ns/1ps
+
+module async_fifo_reset_safe #(
+    parameter int DATA_WIDTH = 8,
+    parameter int DEPTH = 16,
+    parameter int RESET_STAGES = 2
+)(
+    input logic arst_n,
+
+    input logic wr_clk,
+    input logic wr_en,
+    input logic [DATA_WIDTH-1:0] wr_data,
+
+    output logic wr_ready,
+    output logic full,
+    output logic overflow,
+
+    input logic rd_clk,
+    input logic rd_en,
+
+    output logic rd_ready,
+    output logic [DATA_WIDTH-1:0] rd_data,
+    output logic rd_valid,
+    output logic empty,
+    output logic underflow
+);
+
+    logic wr_rst_n;
+    logic rd_rst_n;
+
+    logic core_full;
+    logic core_empty;
+
+    logic core_overflow;
+    logic core_underflow;
+    logic core_rd_valid;
+
+    logic [DATA_WIDTH-1:0] core_rd_data;
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
+    logic [1:0] rd_up_in_wr;
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
+    logic [1:0] wr_up_in_rd;
+
+    // Independent local reset release
+
+    reset_synchronizer #(
+        .STAGES(RESET_STAGES)
+    ) wr_reset_sync (
+        .clk(wr_clk),
+        .arst_n(arst_n),
+        .srst_n(wr_rst_n)
+    );
+
+    reset_synchronizer #(
+        .STAGES(RESET_STAGES)
+    ) rd_reset_sync (
+        .clk(rd_clk),
+        .arst_n(arst_n),
+        .srst_n(rd_rst_n)
+    );
+
+    // Synchronize remote reset-release status
+
+    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+
+        if (!wr_rst_n)
+            rd_up_in_wr <= '0;
+        else
+            rd_up_in_wr <= {rd_up_in_wr[0],rd_rst_n};
+
+    end
+
+    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+
+        if (!rd_rst_n)
+            wr_up_in_rd <= '0;
+        else
+            wr_up_in_rd <= {wr_up_in_rd[0],wr_rst_n};
+
+    end
+
+    assign wr_ready =
+        wr_rst_n && rd_up_in_wr[1];
+
+    assign rd_ready =
+        rd_rst_n && wr_up_in_rd[1];
+
+    // Safe external interface while not ready
+
+    assign full =
+        !wr_ready || core_full;
+
+    assign empty =
+        !rd_ready || core_empty;
+
+    assign overflow =
+        wr_ready && core_overflow;
+
+    assign underflow =
+        rd_ready && core_underflow;
+
+    assign rd_valid =
+        rd_ready && core_rd_valid;
+
+    assign rd_data =
+        rd_ready ? core_rd_data : '0;
+
+    // Preserve the verified FIFO core
+
+    async_fifo #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .DEPTH(DEPTH)
+    ) fifo_core (
+        .wr_clk(wr_clk),
+        .wr_rst_n(wr_rst_n),
+        .wr_en(wr_en && wr_ready),
+        .wr_data(wr_data),
+        .full(core_full),
+        .overflow(core_overflow),
+
+        .rd_clk(rd_clk),
+        .rd_rst_n(rd_rst_n),
+        .rd_en(rd_en && rd_ready),
+        .rd_data(core_rd_data),
+        .rd_valid(core_rd_valid),
+        .empty(core_empty),
+        .underflow(core_underflow)
+    );
+
+endmodule

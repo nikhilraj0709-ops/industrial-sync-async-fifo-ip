@@ -1,0 +1,438 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Dec 13 21:17:24 2026
+# Process ID         : 16964
+# Current directory  : D:/Industrial_FIFO_Project/results/uvm/U09_reset_stress_20261213_210311/async_runtime
+# Command line       : xsim.exe -log simulation_ASYMMETRIC_101.log -mode tcl -source {xsim.dir/fifo_u09_async_snapshot/xsim_script.tcl}
+# Log file           : D:/Industrial_FIFO_Project/results/uvm/U09_reset_stress_20261213_210311/async_runtime/simulation_ASYMMETRIC_101.log
+# Journal file       : D:/Industrial_FIFO_Project/results/uvm/U09_reset_stress_20261213_210311/async_runtime\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 16914 MB
+#-----------------------------------------------------------
+source xsim.dir/fifo_u09_async_snapshot/xsim_script.tcl
+# xsim {fifo_u09_async_snapshot} -testplusarg WR_HALF=3 -testplusarg RD_HALF=11 -autoloadwcfg -runall -sv_seed 101
+Time resolution is 1 ps
+run -all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+U07_CLOCK_PERIODS_NS=6/22
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_u09_async_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 540000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=1 DISCARDED=0 TOTAL_DISCARDED=0
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 715000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=1
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 2412000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=2 DISCARDED=1 TOTAL_DISCARDED=1
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 2585000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=2
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 4284000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=3 DISCARDED=2 TOTAL_DISCARDED=3
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 4455000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=3
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 6150000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=4 DISCARDED=3 TOTAL_DISCARDED=6
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 6325000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=4
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 8046000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=5 DISCARDED=4 TOTAL_DISCARDED=10
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 8217000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=5
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 9936000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=6 DISCARDED=5 TOTAL_DISCARDED=15
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 10109000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=6
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 11826000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=7 DISCARDED=6 TOTAL_DISCARDED=21
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 12001000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=7
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 13740000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=8 DISCARDED=7 TOTAL_DISCARDED=28
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 13915000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=8
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 15654000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=9 DISCARDED=8 TOTAL_DISCARDED=36
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 15829000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=9
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 17568000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=10 DISCARDED=9 TOTAL_DISCARDED=45
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 17743000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=10
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 19482000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=11 DISCARDED=10 TOTAL_DISCARDED=55
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 19657000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=11
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 21420000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=12 DISCARDED=11 TOTAL_DISCARDED=66
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 21593000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=12
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 23358000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=13 DISCARDED=12 TOTAL_DISCARDED=78
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 23529000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=13
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 25290000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=14 DISCARDED=13 TOTAL_DISCARDED=91
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 25465000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=14
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 27228000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=15 DISCARDED=14 TOTAL_DISCARDED=105
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 27401000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=15
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 29184000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=16 DISCARDED=15 TOTAL_DISCARDED=120
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 29359000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=16
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 31146000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=17 DISCARDED=16 TOTAL_DISCARDED=136
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 31317000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=17
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 33012000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=18 DISCARDED=0 TOTAL_DISCARDED=136
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 33187000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=18
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 34884000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=19 DISCARDED=1 TOTAL_DISCARDED=137
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 35057000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=19
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 36756000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=20 DISCARDED=2 TOTAL_DISCARDED=139
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 36927000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=20
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 38622000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=21 DISCARDED=3 TOTAL_DISCARDED=142
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 38797000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=21
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 40518000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=22 DISCARDED=4 TOTAL_DISCARDED=146
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 40689000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=22
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 42408000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=23 DISCARDED=5 TOTAL_DISCARDED=151
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 42581000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=23
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 44298000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=24 DISCARDED=6 TOTAL_DISCARDED=157
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 44473000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=24
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 46212000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=25 DISCARDED=7 TOTAL_DISCARDED=164
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 46387000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=25
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 48126000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=26 DISCARDED=8 TOTAL_DISCARDED=172
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 48301000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=26
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 50040000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=27 DISCARDED=9 TOTAL_DISCARDED=181
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 50215000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=27
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 51954000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=28 DISCARDED=10 TOTAL_DISCARDED=191
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 52129000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=28
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 53892000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=29 DISCARDED=11 TOTAL_DISCARDED=202
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 54065000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=29
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 55830000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=30 DISCARDED=12 TOTAL_DISCARDED=214
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 56001000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=30
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 57762000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=31 DISCARDED=13 TOTAL_DISCARDED=227
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 57937000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=31
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 59700000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=32 DISCARDED=14 TOTAL_DISCARDED=241
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 59873000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=32
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 61656000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=33 DISCARDED=15 TOTAL_DISCARDED=256
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 61831000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=33
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 63618000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=34 DISCARDED=16 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 63789000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=34
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_async_reset_test_pkg.sv(496) @ 65307000: uvm_test_top [U09] ASYNC_OCCUPANCY_RESET_SWEEP=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 65310000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=35 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 65483000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=35
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 68214000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=36 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 68387000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=36
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 71118000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=37 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 71291000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=37
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 74022000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=38 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 74195000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=38
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 76926000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=39 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 77099000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=39
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 79830000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=40 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 80003000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=40
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 82734000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=41 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 82907000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=41
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 85638000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=42 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 85811000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=42
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 88542000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=43 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 88715000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=43
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 91446000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=44 DISCARDED=0 TOTAL_DISCARDED=272
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 91619000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=44
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 94622000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=45 DISCARDED=16 TOTAL_DISCARDED=288
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 94787000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=45
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 97966000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=46 DISCARDED=16 TOTAL_DISCARDED=304
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 98131000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=46
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 101310000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=47 DISCARDED=16 TOTAL_DISCARDED=320
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 101475000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=47
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 104654000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=48 DISCARDED=16 TOTAL_DISCARDED=336
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 104819000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=48
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 107998000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=49 DISCARDED=16 TOTAL_DISCARDED=352
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 108163000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=49
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 111342000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=50 DISCARDED=16 TOTAL_DISCARDED=368
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 111507000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=50
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 114686000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=51 DISCARDED=16 TOTAL_DISCARDED=384
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 114851000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=51
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 118030000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=52 DISCARDED=16 TOTAL_DISCARDED=400
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 118195000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=52
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 121374000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=53 DISCARDED=16 TOTAL_DISCARDED=416
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 121539000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=53
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 124718000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=54 DISCARDED=16 TOTAL_DISCARDED=432
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 124883000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=54
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 128018000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=55 DISCARDED=9 TOTAL_DISCARDED=441
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 128183000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=55
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 132726000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=56 DISCARDED=9 TOTAL_DISCARDED=450
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 132891000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=56
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 137436000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=57 DISCARDED=10 TOTAL_DISCARDED=460
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 137599000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=57
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 142142000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=58 DISCARDED=9 TOTAL_DISCARDED=469
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 142307000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=58
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 146850000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=59 DISCARDED=9 TOTAL_DISCARDED=478
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 147015000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=59
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 151560000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=60 DISCARDED=10 TOTAL_DISCARDED=488
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 151723000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=60
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 156266000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=61 DISCARDED=9 TOTAL_DISCARDED=497
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 156431000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=61
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 160974000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=62 DISCARDED=9 TOTAL_DISCARDED=506
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 161139000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=62
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 165684000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=63 DISCARDED=10 TOTAL_DISCARDED=516
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 165847000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=63
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 170390000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=64 DISCARDED=9 TOTAL_DISCARDED=525
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 170555000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=64
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_async_reset_test_pkg.sv(566) @ 174867000: uvm_test_top [U09] ASYNC_DIRECTED_TRAFFIC_RESETS=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 175099000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=65 DISCARDED=8 TOTAL_DISCARDED=533
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 175263000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=65
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 175935000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=66 DISCARDED=16 TOTAL_DISCARDED=549
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 176099000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=66
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 177123000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=67 DISCARDED=15 TOTAL_DISCARDED=564
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 177287000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=67
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 177679000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=68 DISCARDED=15 TOTAL_DISCARDED=579
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 177837000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=68
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 178200000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=69 DISCARDED=11 TOTAL_DISCARDED=590
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 178365000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=69
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 178615000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=70 DISCARDED=12 TOTAL_DISCARDED=602
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 178783000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=70
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 179185000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=71 DISCARDED=16 TOTAL_DISCARDED=618
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 179355000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=71
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 180269000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=72 DISCARDED=16 TOTAL_DISCARDED=634
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 180433000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=72
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 180715000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=73 DISCARDED=9 TOTAL_DISCARDED=643
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 180873000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=73
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 181281000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=74 DISCARDED=16 TOTAL_DISCARDED=659
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 181445000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=74
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 181941000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=75 DISCARDED=16 TOTAL_DISCARDED=675
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 182105000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=75
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 182358000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=76 DISCARDED=8 TOTAL_DISCARDED=683
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 182523000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=76
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 183503000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=77 DISCARDED=16 TOTAL_DISCARDED=699
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 183667000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=77
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 184273000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=78 DISCARDED=16 TOTAL_DISCARDED=715
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 184437000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=78
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 184680000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=79 DISCARDED=8 TOTAL_DISCARDED=723
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 184855000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=79
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 185592000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=80 DISCARDED=15 TOTAL_DISCARDED=738
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 185757000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=80
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 186407000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=81 DISCARDED=16 TOTAL_DISCARDED=754
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 186571000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=81
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 186805000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=82 DISCARDED=9 TOTAL_DISCARDED=763
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 186967000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=82
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 187255000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=83 DISCARDED=7 TOTAL_DISCARDED=770
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 187429000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=83
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 187902000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=84 DISCARDED=16 TOTAL_DISCARDED=786
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 188067000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=84
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 188849000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=85 DISCARDED=16 TOTAL_DISCARDED=802
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 189013000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=85
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 189367000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=86 DISCARDED=14 TOTAL_DISCARDED=816
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 189541000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=86
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 190543000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=87 DISCARDED=16 TOTAL_DISCARDED=832
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 190707000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=87
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 191053000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=88 DISCARDED=16 TOTAL_DISCARDED=848
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 191213000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=88
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 191587000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=89 DISCARDED=16 TOTAL_DISCARDED=864
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 191763000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=89
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 192544000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=90 DISCARDED=16 TOTAL_DISCARDED=880
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 192709000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=90
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 192967000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=91 DISCARDED=8 TOTAL_DISCARDED=888
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 193127000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=91
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 193579000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=92 DISCARDED=15 TOTAL_DISCARDED=903
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 193743000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=92
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 194124000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=93 DISCARDED=16 TOTAL_DISCARDED=919
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 194293000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=93
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 194833000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=94 DISCARDED=15 TOTAL_DISCARDED=934
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 194997000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=94
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 195360000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=95 DISCARDED=12 TOTAL_DISCARDED=946
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 195525000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=95
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 195756000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=96 DISCARDED=13 TOTAL_DISCARDED=959
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 195921000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=96
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 196615000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=97 DISCARDED=16 TOTAL_DISCARDED=975
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 196779000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=97
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 197088000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=98 DISCARDED=10 TOTAL_DISCARDED=985
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 197263000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=98
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 197617000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=99 DISCARDED=15 TOTAL_DISCARDED=1000
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 197791000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=99
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 198814000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=100 DISCARDED=16 TOTAL_DISCARDED=1016
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 198979000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=100
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 199673000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=101 DISCARDED=14 TOTAL_DISCARDED=1030
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 199837000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=101
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 200223000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=102 DISCARDED=15 TOTAL_DISCARDED=1045
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 200387000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=102
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 200882000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=103 DISCARDED=14 TOTAL_DISCARDED=1059
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 201047000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=103
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 201873000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=104 DISCARDED=16 TOTAL_DISCARDED=1075
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 202037000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=104
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 202410000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=105 DISCARDED=14 TOTAL_DISCARDED=1089
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 202565000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=105
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 203479000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=106 DISCARDED=15 TOTAL_DISCARDED=1104
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 203643000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=106
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 204001000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=107 DISCARDED=12 TOTAL_DISCARDED=1116
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 204171000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=107
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 205195000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=108 DISCARDED=16 TOTAL_DISCARDED=1132
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 205359000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=108
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 206031000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=109 DISCARDED=15 TOTAL_DISCARDED=1147
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 206195000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=109
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 206669000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=110 DISCARDED=14 TOTAL_DISCARDED=1161
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 206833000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=110
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 207879000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=111 DISCARDED=16 TOTAL_DISCARDED=1177
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 208043000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=111
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 208327000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=112 DISCARDED=11 TOTAL_DISCARDED=1188
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 208483000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=112
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 209441000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=113 DISCARDED=15 TOTAL_DISCARDED=1203
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 209605000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=113
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 209868000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=114 DISCARDED=10 TOTAL_DISCARDED=1213
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 210023000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=114
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 210562000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=115 DISCARDED=16 TOTAL_DISCARDED=1229
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 210727000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=115
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 211009000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=116 DISCARDED=10 TOTAL_DISCARDED=1239
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 211167000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=116
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 211465000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=117 DISCARDED=12 TOTAL_DISCARDED=1251
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 211629000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=117
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 212323000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=118 DISCARDED=14 TOTAL_DISCARDED=1265
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 212487000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=118
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 212833000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=119 DISCARDED=15 TOTAL_DISCARDED=1280
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 212993000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=119
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 213863000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=120 DISCARDED=16 TOTAL_DISCARDED=1296
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 214027000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=120
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 214404000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=121 DISCARDED=16 TOTAL_DISCARDED=1312
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 214577000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=121
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 214987000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=122 DISCARDED=10 TOTAL_DISCARDED=1322
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 215149000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=122
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 215437000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=123 DISCARDED=12 TOTAL_DISCARDED=1334
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 215611000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=123
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 215857000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=124 DISCARDED=15 TOTAL_DISCARDED=1349
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 216029000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=124
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 216920000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=125 DISCARDED=16 TOTAL_DISCARDED=1365
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 217085000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=125
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 217458000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=126 DISCARDED=14 TOTAL_DISCARDED=1379
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 217613000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=126
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 218461000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=127 DISCARDED=15 TOTAL_DISCARDED=1394
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 218625000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=127
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 219341000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=128 DISCARDED=16 TOTAL_DISCARDED=1410
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 219505000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=128
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 220374000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=129 DISCARDED=16 TOTAL_DISCARDED=1426
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 220539000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=129
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 220926000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=130 DISCARDED=15 TOTAL_DISCARDED=1441
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 221089000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=130
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 221424000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=131 DISCARDED=14 TOTAL_DISCARDED=1455
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 221595000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=131
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 222465000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=132 DISCARDED=16 TOTAL_DISCARDED=1471
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 222629000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=132
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 222996000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=133 DISCARDED=15 TOTAL_DISCARDED=1486
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 223157000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=133
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 223939000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=134 DISCARDED=16 TOTAL_DISCARDED=1502
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 224103000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=134
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 224383000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=135 DISCARDED=14 TOTAL_DISCARDED=1516
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 224543000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=135
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 225457000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=136 DISCARDED=16 TOTAL_DISCARDED=1532
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 225621000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=136
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 226579000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=137 DISCARDED=15 TOTAL_DISCARDED=1547
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 226743000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=137
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 227634000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=138 DISCARDED=16 TOTAL_DISCARDED=1563
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 227799000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=138
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 228073000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=139 DISCARDED=12 TOTAL_DISCARDED=1575
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 228239000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=139
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 228487000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=140 DISCARDED=10 TOTAL_DISCARDED=1585
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 228657000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=140
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 228991000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=141 DISCARDED=11 TOTAL_DISCARDED=1596
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 229163000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=141
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 229592000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=142 DISCARDED=12 TOTAL_DISCARDED=1608
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 229757000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=142
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 230252000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=143 DISCARDED=15 TOTAL_DISCARDED=1623
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 230417000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=143
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 231463000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=144 DISCARDED=16 TOTAL_DISCARDED=1639
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 231627000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=144
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 232015000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=145 DISCARDED=14 TOTAL_DISCARDED=1653
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 232177000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=145
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 232607000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=146 DISCARDED=15 TOTAL_DISCARDED=1668
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 232771000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=146
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 233729000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=147 DISCARDED=16 TOTAL_DISCARDED=1684
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 233893000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=147
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 234587000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=148 DISCARDED=15 TOTAL_DISCARDED=1699
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 234751000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=148
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 235159000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=149 DISCARDED=12 TOTAL_DISCARDED=1711
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 235323000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=149
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 235657000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=150 DISCARDED=11 TOTAL_DISCARDED=1722
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 235829000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=150
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 236071000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=151 DISCARDED=12 TOTAL_DISCARDED=1734
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 236225000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=151
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 236655000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=152 DISCARDED=16 TOTAL_DISCARDED=1750
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 236819000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=152
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 237689000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=153 DISCARDED=15 TOTAL_DISCARDED=1765
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 237853000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=153
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 238745000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=154 DISCARDED=16 TOTAL_DISCARDED=1781
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 238909000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=154
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 239800000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=155 DISCARDED=15 TOTAL_DISCARDED=1796
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 239965000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=155
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 240295000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=156 DISCARDED=9 TOTAL_DISCARDED=1805
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 240471000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=156
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 241319000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=157 DISCARDED=16 TOTAL_DISCARDED=1821
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 241483000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=157
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 241891000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=158 DISCARDED=16 TOTAL_DISCARDED=1837
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 242055000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=158
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 242969000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=159 DISCARDED=16 TOTAL_DISCARDED=1853
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 243133000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=159
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 243433000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=160 DISCARDED=10 TOTAL_DISCARDED=1863
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 243595000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=160
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 243907000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=161 DISCARDED=11 TOTAL_DISCARDED=1874
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 244079000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=161
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 244447000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=162 DISCARDED=9 TOTAL_DISCARDED=1883
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 244607000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=162
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 245410000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=163 DISCARDED=16 TOTAL_DISCARDED=1899
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 245575000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=163
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(122) @ 245935000: uvm_test_top.env.sb [RESET_SB] RESET_EPOCH=164 DISCARDED=15 TOTAL_DISCARDED=1914
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(168) @ 246103000: uvm_test_top.env.sb [RESET_SB] RESET_RECOVERY_EPOCH=164
+U09_ASYNC_RESET_INJECTIONS=164
+U09_ASYNC_RECOVERY_TESTS=65
+U09_ASYNC_RESET_OCCUPANCY=17/17
+U09_ASYNC_RANDOM_RESETS=100
+U09_ASYNC_RANDOM_ITEMS=20000
+U09_ASYNC_DIRECTED_TRAFFIC_RESETS=30
+U09_ASYNC_WRITE_FETCHED=13537
+U09_ASYNC_READ_FETCHED=13345
+U09_ASYNC_WRITE_COMPLETED=13425
+U09_ASYNC_READ_COMPLETED=13239
+U09_ASYNC_WRITE_CANCELLED=112
+U09_ASYNC_READ_CANCELLED=106
+U09_ASYNC_WRITE_ACTIVE_CANCEL=44
+U09_ASYNC_READ_ACTIVE_CANCEL=45
+U09_ASYNC_WRITE_IDLE_CANCEL=68
+U09_ASYNC_READ_IDLE_CANCEL=61
+U09_ASYNC_SCOREBOARD_CHECKS=769384
+U09_ASYNC_ACCEPTED_WRITES=5687
+U09_ASYNC_ACCEPTED_READS=3773
+U09_ASYNC_DISCARDED_WORDS=1914
+U09_ASYNC_DATA_COMPARISONS=3773
+U09_ASYNC_OVERFLOW_EVENTS=5797
+U09_ASYNC_UNDERFLOW_EVENTS=7555
+U09_ASYNC_GUARD_CHECKS=2632
+U09_ASYNC_FINAL_QUEUE=0
+U09_ASYNC_MISMATCHES=0
+U09_ASYNC_DRIVER_ACCOUNTING=PASS
+U09_ASYNC_DATA_ACCOUNTING=PASS
+U09_ASYNC_STALE_DATA_CHECK=PASS
+U09_ASYNC_READY_RECOVERY=PASS
+U09_ASYNC_SEED_RESULT=PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 846153000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(227) @ 846153000: uvm_test_top.env.sb [RESET_SB] U09_ASYNC_RESET_EVENTS=164
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(236) @ 846153000: uvm_test_top.env.sb [RESET_SB] U09_ASYNC_RECOVERY_EVENTS=164
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(245) @ 846153000: uvm_test_top.env.sb [RESET_SB] U09_ASYNC_RESET_DISCARDED=1914
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(254) @ 846153000: uvm_test_top.env.sb [RESET_SB] U09_ASYNC_RESET_LEVELS=17/17
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(263) @ 846153000: uvm_test_top.env.sb [RESET_SB] U09_ASYNC_ACCOUNTING_CHECKS=329
+UVM_INFO D:/Industrial_FIFO_Project/uvm/reset_regression/fifo_uvm_reset_scoreboard_pkg.sv(272) @ 846153000: uvm_test_top.env.sb [RESET_SB] U09_ASYNC_RESET_GUARD_CHECKS=164
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 846153000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  340
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RESET_SB]   334
+[RNTST]     1
+[TEST_DONE]     1
+[U09]     2
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 846153005 ps : File "C:\\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 169.348 ; gain = 0.082
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 21:17:31 2026...

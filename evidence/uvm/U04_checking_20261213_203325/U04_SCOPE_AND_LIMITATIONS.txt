@@ -1,0 +1,12 @@
+U04 qualifies independent write/read monitors.
+Synchronous scoreboard uses an independent queue.
+Actual original sync_fifo RTL is instantiated.
+The negative control injects an observation mismatch.
+It does not modify or mutate production RTL.
+Direct test stimulus isolates monitor/scoreboard testing.
+U03 driver integration remains for U05/U06.
+Async dual-clock scoreboard qualification remains pending.
+Async reset-ready transitions remain pending.
+Native functional coverage qualification remains pending.
+Formal verification remains deferred.
+No FPGA programming or GitHub changes performed.

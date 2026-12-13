@@ -1,0 +1,19 @@
+Simulator: Vivado XSim 2025.1
+UVM runtime version: 1.2
+
+Original issue:
+XSIM 43-4100 timescale mismatch.
+
+Correction:
+Removed explicit smoke-test timescale directive.
+Applied simulator-level timescale 1ns/1ps.
+
+RANDC limitation:
+OBSERVED_AND_DOCUMENTED
+
+The bundled UVM library may treat RANDC variables
+wider than 8 bits as RAND variables.
+
+No simulator warnings were suppressed.
+Future FIFO sequences must not depend on unsupported
+wide RANDC cyclic randomization semantics.

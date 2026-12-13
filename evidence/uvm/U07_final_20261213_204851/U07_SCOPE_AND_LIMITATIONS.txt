@@ -1,0 +1,19 @@
+Production reset-safe asynchronous FIFO tested.
+Three independent clock-period configurations.
+Three random seeds per clock configuration.
+Nine qualified regression runs.
+One previously qualified run reused.
+Eight new simulations executed.
+No production RTL or UVM source modifications.
+Independent queue verifies FIFO data ordering.
+Acceptance is based on sampled DUT full and empty flags.
+Directed settled-state flag checks included.
+Exact cycle-by-cycle Gray-pointer flag prediction not included.
+Coincident clock edges checked.
+Initial reset release verified.
+Mid-transaction reset recovery deferred to U09.
+Seed diversity check is a sanity check, not statistical proof.
+Digital simulation does not establish physical metastability immunity.
+Formal verification deferred.
+No FPGA retesting or bitstream modifications.
+Known bundled UVM RANDC warning documented.

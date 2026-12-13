@@ -1,0 +1,16 @@
+Original failure:
+U02 clocking-block registered response check failed.
+
+Correction:
+Retain pre-edge clocking-block request sampling.
+Use a positive 1 ps delay and direct interface
+signals for registered response sampling.
+
+Both clocking-block and raw interface values
+are recorded in sampling_diagnostics.txt.
+
+The original clocking-block #0 response
+sampling mechanism is not independently qualified.
+
+Production RTL was not modified.
+Formal verification remains deferred.

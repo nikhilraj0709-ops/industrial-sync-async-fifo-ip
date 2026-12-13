@@ -1,0 +1,1488 @@
+﻿
+========================================
+FILE: D:\Industrial_FIFO_Project\uvm\regression\fifo_u06_tb.sv
+========================================
+package fifo_u06_test_pkg;
+
+    import uvm_pkg::*;
+    import fifo_uvm_cfg_pkg::*;
+    import fifo_uvm_driver_pkg::*;
+    import fifo_uvm_env_pkg::*;
+    import fifo_uvm_fast_driver_pkg::*;
+    import fifo_uvm_sync_regression_pkg::*;
+
+    `include "uvm_macros.svh"
+
+    class fifo_u06_test extends uvm_test;
+
+        `uvm_component_utils(fifo_u06_test)
+
+        fifo_sync_env env;
+
+        fifo_fast_write_driver fast_wr;
+        fifo_fast_read_driver fast_rd;
+
+        virtual fifo_reset_if reset_vif;
+
+        function new(
+            string name,
+            uvm_component parent
+        );
+            super.new(name, parent);
+        endfunction
+
+        function void build_phase(uvm_phase phase);
+
+            super.build_phase(phase);
+
+            // Factory overrides preserve the U03 drivers.
+            // Existing agents instantiate the extended drivers.
+
+            fifo_write_driver::type_id::set_type_override(
+                fifo_fast_write_driver::get_type()
+            );
+
+            fifo_read_driver::type_id::set_type_override(
+                fifo_fast_read_driver::get_type()
+            );
+
+            env = fifo_sync_env::type_id::create(
+                "env", this
+            );
+
+            if (!uvm_config_db#(
+                virtual fifo_reset_if
+            )::get(this, "", "reset_vif", reset_vif))
+                `uvm_fatal(
+                    "U06",
+                    "Reset interface missing"
+                )
+
+        endfunction
+
+        function void end_of_elaboration_phase(
+            uvm_phase phase
+        );
+
+            super.end_of_elaboration_phase(phase);
+
+            if (!$cast(fast_wr, env.wa.drv))
+                `uvm_fatal(
+                    "U06",
+                    "Write factory override failed"
+                )
+
+            if (!$cast(fast_rd, env.ra.drv))
+                `uvm_fatal(
+                    "U06",
+                    "Read factory override failed"
+                )
+
+            `uvm_info(
+                "U06",
+                "U06_FACTORY_OVERRIDE=PASS",
+                UVM_LOW
+            )
+
+            uvm_top.print_topology();
+
+        endfunction
+
+        function void metric(
+            string name,
+            longint unsigned value
+        );
+
+            `uvm_info(
+                "U06",
+                $sformatf("%s=%0d", name, value),
+                UVM_LOW
+            )
+
+        endfunction
+
+        task run_phase(uvm_phase phase);
+
+            fifo_u06_vseq vseq;
+
+            phase.raise_objection(this);
+
+            repeat (5)
+                @(negedge reset_vif.wr_clk);
+
+            reset_vif.arst_n = 1;
+
+            vseq = fifo_u06_vseq::type_id::create(
+                "vseq"
+            );
+
+            vseq.start(env.vseqr);
+
+            repeat (5)
+                @(posedge reset_vif.wr_clk);
+
+            #3ps;
+
+            if (env.sb.mismatches != 0)
+                `uvm_fatal(
+                    "U06",
+                    "Scoreboard mismatch"
+                )
+
+            if (env.sb.remaining() != 0)
+                `uvm_fatal(
+                    "U06",
+                    "Final queue not empty"
+                )
+
+            if (env.sb.writes != env.sb.reads)
+                `uvm_fatal(
+                    "U06",
+                    "Data accounting mismatch"
+                )
+
+            if (env.sb.reset_discarded != 0)
+                `uvm_fatal(
+                    "U06",
+                    "Unexpected reset discard"
+                )
+
+            if (env.sb.data_comparisons != env.sb.reads)
+                `uvm_fatal(
+                    "U06",
+                    "Data comparison mismatch"
+                )
+
+            if (fast_wr.items_completed !=
+                vseq.write_items ||
+                fast_rd.items_completed !=
+                vseq.read_items)
+                `uvm_fatal(
+                    "U06",
+                    "Driver item accounting failed"
+                )
+
+            if (fast_wr.signal_checks !=
+                vseq.write_items ||
+                fast_rd.signal_checks !=
+                vseq.read_items)
+                `uvm_fatal(
+                    "U06",
+                    "Driver signal accounting failed"
+                )
+
+            if (fast_wr.enabled_requests +
+                fast_wr.disabled_requests !=
+                fast_wr.items_completed)
+                `uvm_fatal(
+                    "U06",
+                    "Write request accounting failed"
+                )
+
+            if (fast_rd.enabled_requests +
+                fast_rd.disabled_requests !=
+                fast_rd.items_completed)
+                `uvm_fatal(
+                    "U06",
+                    "Read request accounting failed"
+                )
+
+            if (fast_wr.enabled_requests !=
+                env.wa.mon.requests ||
+                fast_rd.enabled_requests !=
+                env.ra.mon.requests)
+                `uvm_fatal(
+                    "U06",
+                    "Driver-monitor accounting failed"
+                )
+
+            if (env.wa.mon.accepted_writes !=
+                env.sb.writes ||
+                env.ra.mon.accepted_reads !=
+                env.sb.reads)
+                `uvm_fatal(
+                    "U06",
+                    "Monitor-scoreboard accounting failed"
+                )
+
+            if (env.passive_wa.mon.requests !=
+                env.wa.mon.requests ||
+                env.passive_ra.mon.requests !=
+                env.ra.mon.requests)
+                `uvm_fatal(
+                    "U06",
+                    "Passive request accounting failed"
+                )
+
+            if (env.passive_wa.mon.accepted_writes !=
+                env.sb.writes ||
+                env.passive_ra.mon.accepted_reads !=
+                env.sb.reads)
+                `uvm_fatal(
+                    "U06",
+                    "Passive acceptance accounting failed"
+                )
+
+            if (env.wa.mon.samples !=
+                env.sb.paired_cycles ||
+                env.ra.mon.samples !=
+                env.sb.paired_cycles ||
+                env.passive_wa.mon.samples !=
+                env.sb.paired_cycles ||
+                env.passive_ra.mon.samples !=
+                env.sb.paired_cycles)
+                `uvm_fatal(
+                    "U06",
+                    "Monitor pairing failed"
+                )
+
+            if (env.sb.pending_write != null ||
+                env.sb.pending_read != null)
+                `uvm_fatal(
+                    "U06",
+                    "Unpaired observation remains"
+                )
+
+            if (env.wa.mon.requests !=
+                env.sb.writes + env.sb.overflow_events)
+                `uvm_fatal(
+                    "U06",
+                    "Write acceptance accounting failed"
+                )
+
+            if (env.ra.mon.requests !=
+                env.sb.reads + env.sb.underflow_events)
+                `uvm_fatal(
+                    "U06",
+                    "Read acceptance accounting failed"
+                )
+
+            if (env.sb.occupancy_seen !==
+                {FIFO_DEPTH+1{1'b1}})
+                `uvm_fatal(
+                    "U06",
+                    "Occupancy levels missing"
+                )
+
+            if (env.sb.overflow_events < 8 ||
+                env.sb.underflow_events < 16)
+                `uvm_fatal(
+                    "U06",
+                    "Directed boundary evidence missing"
+                )
+
+            if (env.sb.full_replacements < 1024)
+                `uvm_fatal(
+                    "U06",
+                    "Full replacement target not reached"
+                )
+
+            if (fast_wr.max_streak < 1024 ||
+                fast_rd.max_streak < 1024)
+                `uvm_fatal(
+                    "U06",
+                    "Maximum throughput target not reached"
+                )
+
+            metric(
+                "U06_WRITE_ITEMS",
+                vseq.write_items
+            );
+
+            metric(
+                "U06_READ_ITEMS",
+                vseq.read_items
+            );
+
+            metric(
+                "U06_SCOREBOARD_CHECKS",
+                env.sb.checks
+            );
+
+            metric(
+                "U06_PAIRED_CYCLES",
+                env.sb.paired_cycles
+            );
+
+            metric(
+                "U06_ACCEPTED_WRITES",
+                env.sb.writes
+            );
+
+            metric(
+                "U06_ACCEPTED_READS",
+                env.sb.reads
+            );
+
+            metric(
+                "U06_DATA_COMPARISONS",
+                env.sb.data_comparisons
+            );
+
+            metric(
+                "U06_WRITE_REQUESTS",
+                env.wa.mon.requests
+            );
+
+            metric(
+                "U06_READ_REQUESTS",
+                env.ra.mon.requests
+            );
+
+            metric(
+                "U06_OVERFLOW_EVENTS",
+                env.sb.overflow_events
+            );
+
+            metric(
+                "U06_UNDERFLOW_EVENTS",
+                env.sb.underflow_events
+            );
+
+            metric(
+                "U06_FULL_REPLACEMENTS",
+                env.sb.full_replacements
+            );
+
+            metric(
+                "U06_WRITE_MAX_STREAK",
+                fast_wr.max_streak
+            );
+
+            metric(
+                "U06_READ_MAX_STREAK",
+                fast_rd.max_streak
+            );
+
+            metric(
+                "U06_WRITE_CONSECUTIVE",
+                fast_wr.consecutive_requests
+            );
+
+            metric(
+                "U06_READ_CONSECUTIVE",
+                fast_rd.consecutive_requests
+            );
+
+            metric(
+                "U06_MAX_OCCUPANCY",
+                env.sb.max_occupancy
+            );
+
+            metric(
+                "U06_RANDOM_ITEMS",
+                20000
+            );
+
+            metric(
+                "U06_FILL_DRAIN_ROUNDS",
+                64
+            );
+
+            metric(
+                "U06_FINAL_QUEUE",
+                env.sb.remaining()
+            );
+
+            metric(
+                "U06_SCOREBOARD_MISMATCHES",
+                env.sb.mismatches
+            );
+
+            `uvm_info(
+                "U06",
+                "U06_OCCUPANCY_LEVELS=17/17",
+                UVM_LOW
+            )
+
+            `uvm_info(
+                "U06",
+                "U06_MAXIMUM_THROUGHPUT=PASS",
+                UVM_LOW
+            )
+
+            `uvm_info(
+                "U06",
+                "U06_DATA_ACCOUNTING=PASS",
+                UVM_LOW
+            )
+
+            `uvm_info(
+                "U06",
+                "U06_MONITOR_ACCOUNTING=PASS",
+                UVM_LOW
+            )
+
+            `uvm_info(
+                "U06",
+                "U06_SEED_RESULT=PASS",
+                UVM_LOW
+            )
+
+            phase.drop_objection(this);
+
+        endtask
+
+    endclass
+
+endpackage
+
+module fifo_u06_tb;
+
+    import uvm_pkg::*;
+    import fifo_uvm_cfg_pkg::*;
+    import fifo_u06_test_pkg::*;
+
+    logic clk = 0;
+
+    always #5 clk = ~clk;
+
+    fifo_write_if #(DATA_WIDTH) wif(clk);
+
+    fifo_read_if #(DATA_WIDTH) rif(clk);
+
+    fifo_sync_status_if #(
+        FIFO_DEPTH, COUNT_WIDTH
+    ) sif(clk);
+
+    fifo_reset_if reset_if(clk, clk);
+
+    assign wif.rst_n = reset_if.arst_n;
+    assign rif.rst_n = reset_if.arst_n;
+    assign sif.rst_n = reset_if.arst_n;
+
+    assign wif.ready = reset_if.arst_n;
+    assign rif.ready = reset_if.arst_n;
+
+    assign reset_if.wr_ready = wif.ready;
+    assign reset_if.rd_ready = rif.ready;
+
+    assign wif.peer_read_accept =
+        rif.rd_en && !rif.empty;
+
+    assign sif.full = wif.full;
+    assign sif.empty = rif.empty;
+
+    sync_fifo #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .DEPTH(FIFO_DEPTH),
+        .ALMOST_FULL_LEVEL(ALMOST_FULL_LEVEL),
+        .ALMOST_EMPTY_LEVEL(ALMOST_EMPTY_LEVEL)
+    ) dut (
+        .clk(clk),
+        .rst_n(reset_if.arst_n),
+
+        .wr_en(wif.wr_en),
+        .wr_data(wif.wr_data),
+
+        .rd_en(rif.rd_en),
+        .rd_data(rif.rd_data),
+        .rd_valid(rif.rd_valid),
+
+        .full(wif.full),
+        .empty(rif.empty),
+
+        .almost_full(sif.almost_full),
+        .almost_empty(sif.almost_empty),
+
+        .overflow(wif.overflow),
+        .underflow(rif.underflow),
+
+        .occupancy(sif.occupancy)
+    );
+
+    initial begin
+
+        reset_if.arst_n = 0;
+
+        wif.wr_en = 0;
+        wif.wr_data = 0;
+        rif.rd_en = 0;
+
+        uvm_config_db#(
+            virtual fifo_write_if #(DATA_WIDTH)
+        )::set(
+            null, "uvm_test_top.env", "wif", wif
+        );
+
+        uvm_config_db#(
+            virtual fifo_read_if #(DATA_WIDTH)
+        )::set(
+            null, "uvm_test_top.env", "rif", rif
+        );
+
+        uvm_config_db#(
+            virtual fifo_sync_status_if #(
+                FIFO_DEPTH, COUNT_WIDTH
+            )
+        )::set(
+            null, "uvm_test_top.env", "sif", sif
+        );
+
+        uvm_config_db#(
+            virtual fifo_reset_if
+        )::set(
+            null, "uvm_test_top",
+            "reset_vif", reset_if
+        );
+
+        run_test("fifo_u06_test");
+
+    end
+
+    initial begin
+
+        #10000000;
+
+        $fatal(1, "U06 watchdog timeout");
+
+    end
+
+endmodule
+
+========================================
+FILE: D:\Industrial_FIFO_Project\uvm\async_regression\fifo_u07_tb.sv
+========================================
+module fifo_u07_tb;
+
+    import uvm_pkg::*;
+    import fifo_uvm_cfg_pkg::*;
+    import fifo_uvm_async_regression_pkg::*;
+
+    logic wr_clk = 0;
+    logic rd_clk = 0;
+
+    int wr_half = 5;
+    int rd_half = 7;
+
+    fifo_write_if #(DATA_WIDTH) wif(wr_clk);
+    fifo_read_if #(DATA_WIDTH) rif(rd_clk);
+    fifo_reset_if reset_if(wr_clk, rd_clk);
+
+    initial begin
+
+        if ($value$plusargs("WR_HALF=%d", wr_half)) begin
+        end
+
+        if (wr_half <= 0)
+            $fatal(1, "Invalid write clock period");
+
+        forever #(wr_half) wr_clk = ~wr_clk;
+
+    end
+
+    initial begin
+
+        if ($value$plusargs("RD_HALF=%d", rd_half)) begin
+        end
+
+        if (rd_half <= 0)
+            $fatal(1, "Invalid read clock period");
+
+        forever #(rd_half) rd_clk = ~rd_clk;
+
+    end
+
+    assign wif.rst_n = reset_if.arst_n;
+    assign rif.rst_n = reset_if.arst_n;
+
+    assign wif.ready = reset_if.wr_ready;
+    assign rif.ready = reset_if.rd_ready;
+
+    assign wif.peer_read_accept = 1'b0;
+
+    async_fifo_reset_safe #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .DEPTH(FIFO_DEPTH),
+        .RESET_STAGES(RESET_STAGES)
+    ) dut (
+
+        .arst_n(reset_if.arst_n),
+
+        .wr_clk(wr_clk),
+        .wr_en(wif.wr_en),
+        .wr_data(wif.wr_data),
+        .wr_ready(reset_if.wr_ready),
+        .full(wif.full),
+        .overflow(wif.overflow),
+
+        .rd_clk(rd_clk),
+        .rd_en(rif.rd_en),
+        .rd_ready(reset_if.rd_ready),
+        .rd_data(rif.rd_data),
+        .rd_valid(rif.rd_valid),
+        .empty(rif.empty),
+        .underflow(rif.underflow)
+
+    );
+
+    initial begin
+
+        reset_if.arst_n = 0;
+
+        wif.wr_en = 0;
+        wif.wr_data = '0;
+        rif.rd_en = 0;
+
+        uvm_config_db#(
+            virtual fifo_write_if #(DATA_WIDTH)
+        )::set(
+            null,
+            "uvm_test_top.env.wdrv",
+            "vif",
+            wif
+        );
+
+        uvm_config_db#(
+            virtual fifo_write_if #(DATA_WIDTH)
+        )::set(
+            null,
+            "uvm_test_top.env.wmon",
+            "vif",
+            wif
+        );
+
+        uvm_config_db#(
+            virtual fifo_read_if #(DATA_WIDTH)
+        )::set(
+            null,
+            "uvm_test_top.env.rdrv",
+            "vif",
+            rif
+        );
+
+        uvm_config_db#(
+            virtual fifo_read_if #(DATA_WIDTH)
+        )::set(
+            null,
+            "uvm_test_top.env.rmon",
+            "vif",
+            rif
+        );
+
+        uvm_config_db#(
+            virtual fifo_reset_if
+        )::set(
+            null,
+            "uvm_test_top",
+            "reset_vif",
+            reset_if
+        );
+
+        uvm_config_db#(
+            virtual fifo_write_if #(DATA_WIDTH)
+        )::set(
+            null,
+            "uvm_test_top",
+            "write_vif",
+            wif
+        );
+
+        uvm_config_db#(
+            virtual fifo_read_if #(DATA_WIDTH)
+        )::set(
+            null,
+            "uvm_test_top",
+            "read_vif",
+            rif
+        );
+
+        #1ps;
+
+        $display(
+            "U07_CLOCK_PERIODS_NS=%0d/%0d",
+            2*wr_half,
+            2*rd_half
+        );
+
+        run_test("fifo_u07_test");
+
+    end
+
+    initial begin
+
+        #10000000;
+
+        $fatal(1, "U07 watchdog timeout");
+
+    end
+
+endmodule
+
+========================================
+FILE: D:\Industrial_FIFO_Project\rtl\fifo\async_fifo_reset_safe.sv
+========================================
+`timescale 1ns/1ps
+
+module async_fifo_reset_safe #(
+    parameter int DATA_WIDTH = 8,
+    parameter int DEPTH = 16,
+    parameter int RESET_STAGES = 2
+)(
+    input logic arst_n,
+
+    input logic wr_clk,
+    input logic wr_en,
+    input logic [DATA_WIDTH-1:0] wr_data,
+
+    output logic wr_ready,
+    output logic full,
+    output logic overflow,
+
+    input logic rd_clk,
+    input logic rd_en,
+
+    output logic rd_ready,
+    output logic [DATA_WIDTH-1:0] rd_data,
+    output logic rd_valid,
+    output logic empty,
+    output logic underflow
+);
+
+    logic wr_rst_n;
+    logic rd_rst_n;
+
+    logic core_full;
+    logic core_empty;
+
+    logic core_overflow;
+    logic core_underflow;
+    logic core_rd_valid;
+
+    logic [DATA_WIDTH-1:0] core_rd_data;
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
+    logic [1:0] rd_up_in_wr;
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *)
+    logic [1:0] wr_up_in_rd;
+
+    // Independent local reset release
+
+    reset_synchronizer #(
+        .STAGES(RESET_STAGES)
+    ) wr_reset_sync (
+        .clk(wr_clk),
+        .arst_n(arst_n),
+        .srst_n(wr_rst_n)
+    );
+
+    reset_synchronizer #(
+        .STAGES(RESET_STAGES)
+    ) rd_reset_sync (
+        .clk(rd_clk),
+        .arst_n(arst_n),
+        .srst_n(rd_rst_n)
+    );
+
+    // Synchronize remote reset-release status
+
+    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+
+        if (!wr_rst_n)
+            rd_up_in_wr <= '0;
+        else
+            rd_up_in_wr <= {rd_up_in_wr[0],rd_rst_n};
+
+    end
+
+    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+
+        if (!rd_rst_n)
+            wr_up_in_rd <= '0;
+        else
+            wr_up_in_rd <= {wr_up_in_rd[0],wr_rst_n};
+
+    end
+
+    assign wr_ready =
+        wr_rst_n && rd_up_in_wr[1];
+
+    assign rd_ready =
+        rd_rst_n && wr_up_in_rd[1];
+
+    // Safe external interface while not ready
+
+    assign full =
+        !wr_ready || core_full;
+
+    assign empty =
+        !rd_ready || core_empty;
+
+    assign overflow =
+        wr_ready && core_overflow;
+
+    assign underflow =
+        rd_ready && core_underflow;
+
+    assign rd_valid =
+        rd_ready && core_rd_valid;
+
+    assign rd_data =
+        rd_ready ? core_rd_data : '0;
+
+    // Preserve the verified FIFO core
+
+    async_fifo #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .DEPTH(DEPTH)
+    ) fifo_core (
+        .wr_clk(wr_clk),
+        .wr_rst_n(wr_rst_n),
+        .wr_en(wr_en && wr_ready),
+        .wr_data(wr_data),
+        .full(core_full),
+        .overflow(core_overflow),
+
+        .rd_clk(rd_clk),
+        .rd_rst_n(rd_rst_n),
+        .rd_en(rd_en && rd_ready),
+        .rd_data(core_rd_data),
+        .rd_valid(core_rd_valid),
+        .empty(core_empty),
+        .underflow(core_underflow)
+    );
+
+endmodule
+
+========================================
+FILE: D:\Industrial_FIFO_Project\rtl\fifo\async_fifo.sv
+========================================
+`timescale 1ns/1ps
+
+module async_fifo #(
+    parameter int DATA_WIDTH = 8,
+    parameter int DEPTH = 16,
+
+    localparam int ADDR_WIDTH = $clog2(DEPTH),
+    localparam int PTR_WIDTH = ADDR_WIDTH + 1
+)(
+    // Write clock domain
+    input  logic                  wr_clk,
+    input  logic                  wr_rst_n,
+    input  logic                  wr_en,
+    input  logic [DATA_WIDTH-1:0] wr_data,
+
+    output logic                  full,
+    output logic                  overflow,
+
+    // Read clock domain
+    input  logic                  rd_clk,
+    input  logic                  rd_rst_n,
+    input  logic                  rd_en,
+
+    output logic [DATA_WIDTH-1:0] rd_data,
+    output logic                  rd_valid,
+    output logic                  empty,
+    output logic                  underflow
+);
+
+    // Parameter validation
+
+    initial begin
+
+        if (DATA_WIDTH < 1)
+            $fatal(1, "Invalid DATA_WIDTH");
+
+        if (DEPTH < 4)
+            $fatal(1, "DEPTH must be >= 4");
+
+        if ((DEPTH & (DEPTH-1)) != 0)
+            $fatal(1, "DEPTH must be a power of two");
+
+    end
+
+    // Dual-clock memory
+
+    logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
+
+    // Local binary and Gray-code pointers
+
+    logic [PTR_WIDTH-1:0] wr_bin;
+    logic [PTR_WIDTH-1:0] wr_gray;
+
+    logic [PTR_WIDTH-1:0] rd_bin;
+    logic [PTR_WIDTH-1:0] rd_gray;
+
+    logic [PTR_WIDTH-1:0] wr_bin_next;
+    logic [PTR_WIDTH-1:0] wr_gray_next;
+
+    logic [PTR_WIDTH-1:0] rd_bin_next;
+    logic [PTR_WIDTH-1:0] rd_gray_next;
+
+    // Read pointer synchronization
+    // into the write clock domain
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] rd_gray_sync1;
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] rd_gray_sync2;
+
+    // Write pointer synchronization
+    // into the read clock domain
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] wr_gray_sync1;
+
+    (* ASYNC_REG = "TRUE" *)
+    logic [PTR_WIDTH-1:0] wr_gray_sync2;
+
+    logic wr_accept;
+    logic rd_accept;
+
+    logic full_next;
+    logic empty_next;
+
+    // Accepted transactions
+
+    assign wr_accept = wr_en && !full;
+
+    assign rd_accept = rd_en && !empty;
+
+    // Binary-to-Gray conversion
+
+    function automatic logic [PTR_WIDTH-1:0]
+        bin_to_gray(
+            input logic [PTR_WIDTH-1:0] value
+        );
+
+        return (value >> 1) ^ value;
+
+    endfunction
+
+    // Next pointer computation
+
+    assign wr_bin_next =
+        wr_bin + PTR_WIDTH'(wr_accept);
+
+    assign rd_bin_next =
+        rd_bin + PTR_WIDTH'(rd_accept);
+
+    assign wr_gray_next =
+        bin_to_gray(wr_bin_next);
+
+    assign rd_gray_next =
+        bin_to_gray(rd_bin_next);
+
+    // Full detection:
+    // invert the two most significant Gray bits
+
+    assign full_next = (
+        wr_gray_next ==
+        {
+            ~rd_gray_sync2[PTR_WIDTH-1:PTR_WIDTH-2],
+             rd_gray_sync2[PTR_WIDTH-3:0]
+        }
+    );
+
+    // Empty detection
+
+    assign empty_next =
+        (rd_gray_next == wr_gray_sync2);
+
+    // Write-domain pointer and status registers
+
+    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+
+        if (!wr_rst_n) begin
+
+            wr_bin   <= '0;
+            wr_gray  <= '0;
+            full     <= 1'b0;
+            overflow <= 1'b0;
+
+        end else begin
+
+            wr_bin   <= wr_bin_next;
+            wr_gray  <= wr_gray_next;
+            full     <= full_next;
+
+            overflow <= wr_en && !wr_accept;
+
+        end
+
+    end
+
+    // Memory write port
+    // No reset on memory contents
+
+    always_ff @(posedge wr_clk) begin
+
+        if (wr_rst_n && wr_accept)
+
+            mem[wr_bin[ADDR_WIDTH-1:0]]
+                <= wr_data;
+
+    end
+
+    // Read-domain pointer and status registers
+
+    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+
+        if (!rd_rst_n) begin
+
+            rd_bin    <= '0;
+            rd_gray   <= '0;
+            empty     <= 1'b1;
+            rd_valid  <= 1'b0;
+            underflow <= 1'b0;
+
+        end else begin
+
+            rd_bin    <= rd_bin_next;
+            rd_gray   <= rd_gray_next;
+            empty     <= empty_next;
+
+            rd_valid  <= rd_accept;
+
+            underflow <= rd_en && !rd_accept;
+
+        end
+
+    end
+
+    // Registered memory read port
+
+    always_ff @(posedge rd_clk) begin
+
+        if (!rd_rst_n)
+
+            rd_data <= '0;
+
+        else if (rd_accept)
+
+            rd_data <=
+                mem[rd_bin[ADDR_WIDTH-1:0]];
+
+    end
+
+    // Read pointer CDC synchronizer
+
+    always_ff @(posedge wr_clk or negedge wr_rst_n) begin
+
+        if (!wr_rst_n) begin
+
+            rd_gray_sync1 <= '0;
+            rd_gray_sync2 <= '0;
+
+        end else begin
+
+            rd_gray_sync1 <= rd_gray;
+            rd_gray_sync2 <= rd_gray_sync1;
+
+        end
+
+    end
+
+    // Write pointer CDC synchronizer
+
+    always_ff @(posedge rd_clk or negedge rd_rst_n) begin
+
+        if (!rd_rst_n) begin
+
+            wr_gray_sync1 <= '0;
+            wr_gray_sync2 <= '0;
+
+        end else begin
+
+            wr_gray_sync1 <= wr_gray;
+            wr_gray_sync2 <= wr_gray_sync1;
+
+        end
+
+    end
+
+endmodule
+
+========================================
+FILE: D:\Industrial_FIFO_Project\tb\fifo\sync_fifo_assertion_tb.sv
+========================================
+`timescale 1ns/1ps
+
+module sync_fifo_assertion_tb;
+
+    localparam int WIDTH = 8;
+    localparam int DEPTH = 16;
+
+    logic clk = 0;
+    logic rst_n = 0;
+
+    logic wr_en = 0;
+    logic rd_en = 0;
+
+    logic [7:0] wr_data = 0;
+    logic [7:0] rd_data;
+
+    logic rd_valid;
+    logic full, empty;
+    logic almost_full, almost_empty;
+    logic overflow, underflow;
+
+    logic [4:0] occupancy;
+
+    logic [31:0] seed = 32'hCAFE2026;
+
+    int random_cycles = 0;
+    int scoreboard_checks = 0;
+    int scoreboard_errors = 0;
+
+    logic [7:0] model[$];
+    logic [7:0] expected_data = 0;
+
+    bit expected_read;
+    bit expected_write;
+
+    bit [16:0] occupancy_seen = 0;
+    bit [11:0] request_state_seen = 0;
+
+    int state_class;
+
+    sync_fifo #(
+        .DATA_WIDTH(WIDTH),
+        .DEPTH(DEPTH)
+    ) dut (
+        .clk(clk),
+        .rst_n(rst_n),
+        .wr_en(wr_en),
+        .wr_data(wr_data),
+        .rd_en(rd_en),
+        .rd_data(rd_data),
+        .rd_valid(rd_valid),
+        .full(full),
+        .empty(empty),
+        .almost_full(almost_full),
+        .almost_empty(almost_empty),
+        .overflow(overflow),
+        .underflow(underflow),
+        .occupancy(occupancy)
+    );
+
+    sync_fifo_assertions #(
+        .WIDTH(WIDTH),
+        .DEPTH(DEPTH)
+    ) sva_checker (
+        .clk(clk),
+        .rst_n(rst_n),
+        .wr_en(wr_en),
+        .rd_en(rd_en),
+        .rd_data(rd_data),
+        .rd_valid(rd_valid),
+        .full(full),
+        .empty(empty),
+        .almost_full(almost_full),
+        .almost_empty(almost_empty),
+        .overflow(overflow),
+        .underflow(underflow),
+        .occupancy(occupancy)
+    );
+
+    always #5 clk = ~clk;
+
+    // Native SystemVerilog functional coverage
+
+    covergroup fifo_cg;
+
+        option.per_instance = 1;
+
+        cp_occupancy: coverpoint occupancy {
+            bins levels[] = {[0:16]};
+        }
+
+        cp_request: coverpoint {wr_en,rd_en} {
+            bins idle       = {2'b00};
+            bins read_only  = {2'b01};
+            bins write_only = {2'b10};
+            bins concurrent = {2'b11};
+        }
+
+        cp_state: coverpoint state_class {
+            bins empty_state   = {0};
+            bins partial_state = {1};
+            bins full_state    = {2};
+        }
+
+        request_state_cross:
+            cross cp_request, cp_state;
+
+        cp_overflow: coverpoint overflow {
+            bins inactive = {0};
+            bins active   = {1};
+        }
+
+        cp_underflow: coverpoint underflow {
+            bins inactive = {0};
+            bins active   = {1};
+        }
+
+        cp_read_valid: coverpoint rd_valid {
+            bins inactive = {0};
+            bins active   = {1};
+        }
+
+    endgroup
+
+    fifo_cg coverage_model = new();
+
+    function automatic logic [31:0] next_random();
+
+        logic [31:0] x;
+
+        x = seed;
+        x = x ^ (x << 13);
+        x = x ^ (x >> 17);
+        x = x ^ (x << 5);
+
+        seed = x;
+
+        return x;
+
+    endfunction
+
+    task automatic verify(input logic condition);
+
+        scoreboard_checks++;
+
+        if (condition !== 1'b1) begin
+
+            scoreboard_errors++;
+
+            $error(
+                "Independent scoreboard mismatch at %0t",
+                $time
+            );
+
+        end
+
+    endtask
+
+    task automatic cycle(
+        input bit w,
+        input bit r,
+        input logic [7:0] data
+    );
+
+        int old_size;
+
+        @(negedge clk);
+
+        wr_en = w;
+        rd_en = r;
+        wr_data = data;
+
+        old_size = model.size();
+
+        if (old_size == 0)
+            state_class = 0;
+        else if (old_size == DEPTH)
+            state_class = 2;
+        else
+            state_class = 1;
+
+        request_state_seen[
+            state_class*4 + int'({w,r})
+        ] = 1'b1;
+
+        expected_read = r && old_size > 0;
+
+        expected_write =
+            w && (old_size < DEPTH || expected_read);
+
+        if (expected_read)
+            expected_data = model.pop_front();
+
+        if (expected_write)
+            model.push_back(data);
+
+        @(posedge clk);
+        #1;
+
+        verify(rd_data === expected_data);
+        verify(rd_valid === expected_read);
+        verify(occupancy == model.size());
+        verify(overflow === (w && !expected_write));
+        verify(underflow === (r && !expected_read));
+
+        occupancy_seen[model.size()] = 1'b1;
+
+        coverage_model.sample();
+
+    endtask
+
+    task automatic reset_fifo(
+        input bit active_requests
+    );
+
+        @(negedge clk);
+
+        rst_n = 0;
+        wr_en = active_requests;
+        rd_en = active_requests;
+
+        model.delete();
+        expected_data = 0;
+
+        repeat (3) @(posedge clk);
+        #1;
+
+        verify(occupancy == 0);
+        verify(rd_data == 0);
+        verify(!rd_valid);
+
+        @(negedge clk);
+
+        wr_en = 0;
+        rd_en = 0;
+        rst_n = 1;
+
+    endtask
+
+    // Exercise all four request combinations
+    // from each occupancy state.
+
+    task automatic prepare_state(input int target);
+
+        while (model.size() > target)
+            cycle(0,1,8'h00);
+
+        while (model.size() < target)
+            cycle(1,0,8'h5A);
+
+    endtask
+
+    logic [31:0] random_word;
+
+    real native_coverage;
+
+    initial begin
+
+        reset_fifo(0);
+
+        $display("TEST: Complete request-state cross");
+
+        for (int s=0; s<3; s++) begin
+
+            for (int op=0; op<4; op++) begin
+
+                case (s)
+
+                    0: prepare_state(0);
+                    1: prepare_state(DEPTH/2);
+                    2: prepare_state(DEPTH);
+
+                endcase
+
+                cycle(op[1],op[0],8'hA5);
+
+            end
+
+        end
+
+        $display("TEST: Full occupancy sweep");
+
+        prepare_state(0);
+        prepare_state(DEPTH);
+        prepare_state(0);
+
+        $display("TEST: Reset priority");
+
+        prepare_state(DEPTH);
+        reset_fifo(1);
+
+        $display("TEST: Randomized assertion stress");
+
+        repeat (20000) begin
+
+            random_word = next_random();
+
+            cycle(
+                random_word[0],
+                random_word[1],
+                random_word[15:8]
+            );
+
+            random_cycles++;
+
+        end
+
+        prepare_state(0);
+
+        cycle(0,0,8'h00);
+        cycle(0,0,8'h00);
+
+        // Allow pending SVA obligations to complete.
+
+        @(negedge clk);
+        wr_en = 0;
+        rd_en = 0;
+
+        repeat (3) @(posedge clk);
+        #2;
+
+        sva_checker.report_results();
+
+        native_coverage =
+            coverage_model.get_inst_coverage();
+
+        $display("========================================");
+        $display("FIFO ASSERTION AND COVERAGE SUMMARY");
+        $display("========================================");
+
+        $display(
+            "SCOREBOARD_CHECKS=%0d",
+            scoreboard_checks
+        );
+
+        $display(
+            "SCOREBOARD_ERRORS=%0d",
+            scoreboard_errors
+        );
+
+        $display(
+            "RANDOM_CYCLES=%0d",
+            random_cycles
+        );
+
+        $display(
+            "OCCUPANCY_LEVELS=%0d",
+            $countones(occupancy_seen)
+        );
+
+        $display(
+            "REQUEST_STATE_BINS=%0d",
+            $countones(request_state_seen)
+        );
+
+        $display(
+            "NATIVE_FUNCTIONAL_COVERAGE=%0.2f",
+            native_coverage
+        );
+
+        if (
+            scoreboard_errors == 0 &&
+            random_cycles == 20000 &&
+            (&occupancy_seen) &&
+            (&request_state_seen) &&
+            native_coverage >= 99.999
+        ) begin
+
+            $display("FIFO_SVA_RESULT=PASS");
+            $finish;
+
+        end else begin
+
+            $display("FIFO_SVA_RESULT=FAIL");
+            $fatal(1,"Coverage or scoreboard failure");
+
+        end
+
+    end
+
+    initial begin
+
+        #2000000;
+        $fatal(1,"Assertion simulation watchdog timeout");
+
+    end
+
+endmodule

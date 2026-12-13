@@ -1,0 +1,26 @@
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe -L uvm --timescale 1ns/1ps fifo_u04_tb -s fifo_u04_snapshot -log D:\Industrial_FIFO_Project\results\uvm\U04_checking_20261213_203325\elaboration.log 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.fifo_u04_test_pkg
+Compiling package work.fifo_uvm_cfg_pkg
+Compiling package work.fifo_uvm_item_pkg
+Compiling package work.fifo_uvm_monitor_pkg
+Compiling package work.fifo_uvm_scoreboard_pkg
+Compiling module work.fifo_write_if_default
+Compiling module work.fifo_read_if_default
+Compiling module work.fifo_sync_status_if_default
+Compiling module work.fifo_reset_if_default
+Compiling module work.sync_fifo(ALMOST_FULL_LEVEL=15)
+Compiling module work.fifo_u04_tb
+Built simulation snapshot fifo_u04_snapshot

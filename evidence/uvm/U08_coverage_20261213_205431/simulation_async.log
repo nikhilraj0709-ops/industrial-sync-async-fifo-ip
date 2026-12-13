@@ -1,0 +1,165 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Dec 13 20:56:17 2026
+# Process ID         : 15308
+# Current directory  : D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431
+# Command line       : xsim.exe -log simulation_async.log -mode tcl -source {xsim.dir/fifo_u08_async_snapshot/xsim_script.tcl}
+# Log file           : D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431/simulation_async.log
+# Journal file       : D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 17305 MB
+#-----------------------------------------------------------
+source xsim.dir/fifo_u08_async_snapshot/xsim_script.tcl
+# xsim {fifo_u08_async_snapshot} -testplusarg WR_HALF=5 -testplusarg RD_HALF=7 -cov_db_dir D:\Industrial_FIFO_Project\results\uvm\U08_coverage_20261213_205431\coverage_db -cov_db_name U08_ASYNC -autoloadwcfg -runall -sv_seed 101
+Time resolution is 1 ps
+run -all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+U07_CLOCK_PERIODS_NS=10/14
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_u07_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(722) @ 259000: uvm_test_top [U07] U07_INITIAL_RESET_RELEASE=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(776) @ 39697000: uvm_test_top [U07] U07_DIRECTED_BOUNDARIES=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_WRITE_ITEMS=13096
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_READ_ITEMS=13152
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_RANDOM_ITEMS=20000
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_SCOREBOARD_CHECKS=419620
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_ACCEPTED_WRITES=8192
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_ACCEPTED_READS=8192
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_DATA_COMPARISONS=8192
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_WRITE_REQUESTS=11073
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_READ_REQUESTS=11122
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_OVERFLOW_EVENTS=2881
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_UNDERFLOW_EVENTS=2930
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_WRITE_SAMPLES=48941
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_READ_SAMPLES=34958
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_COINCIDENT_EDGES=6992
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_SIMULTANEOUS_ACCEPTS=207
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_MAX_OCCUPANCY=16
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_FINAL_QUEUE=0
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(681) @ 489405000: uvm_test_top [U07] U07_MISMATCHES=0
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(912) @ 489405000: uvm_test_top [U07] U07_OCCUPANCY_LEVELS=17/17
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(918) @ 489405000: uvm_test_top [U07] U07_DATA_ACCOUNTING=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(924) @ 489405000: uvm_test_top [U07] U07_MONITOR_ACCOUNTING=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv(930) @ 489405000: uvm_test_top [U07] U07_SEED_RESULT=PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 489405000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 489405000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   28
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[U07]    24
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+ASYNC_ASSERTION_ID=1 ACTIVATIONS=2881
+ASYNC_ASSERTION_ID=2 ACTIVATIONS=46048
+ASYNC_ASSERTION_ID=3 ACTIVATIONS=8192
+ASYNC_ASSERTION_ID=4 ACTIVATIONS=37856
+ASYNC_ASSERTION_ID=5 ACTIVATIONS=12
+ASYNC_ASSERTION_ID=6 ACTIVATIONS=48929
+ASYNC_ASSERTION_ID=7 ACTIVATIONS=2930
+ASYNC_ASSERTION_ID=8 ACTIVATIONS=32019
+ASYNC_ASSERTION_ID=9 ACTIVATIONS=8192
+ASYNC_ASSERTION_ID=10 ACTIVATIONS=26757
+ASYNC_ASSERTION_ID=11 ACTIVATIONS=26757
+ASYNC_ASSERTION_ID=12 ACTIVATIONS=34949
+ASYNC_ASSERTION_ID=13 ACTIVATIONS=9
+ASYNC_ASSERTION_ID=14 ACTIVATIONS=34949
+ASYNC_ASSERTION_ID=15 ACTIVATIONS=8192
+ASYNC_ASSERTION_ID=16 ACTIVATIONS=23827
+ASYNC_ASSERTIONS_TOTAL=16
+ASYNC_ASSERTIONS_ACTIVATED=16
+ASYNC_ASSERTION_FAILURES=0
+WRITE_FUNCTIONAL_COVERAGE=100.00
+READ_FUNCTIONAL_COVERAGE=100.00
+ASYNC_SVA_RESULT=PASS
+CDC_CHECK_ID=1 ACTIVATIONS=48929
+CDC_CHECK_ID=2 ACTIVATIONS=48929
+CDC_CHECK_ID=3 ACTIVATIONS=8192
+CDC_CHECK_ID=4 ACTIVATIONS=40737
+CDC_CHECK_ID=5 ACTIVATIONS=48929
+CDC_CHECK_ID=6 ACTIVATIONS=48929
+CDC_CHECK_ID=7 ACTIVATIONS=48929
+CDC_CHECK_ID=8 ACTIVATIONS=12
+CDC_CHECK_ID=9 ACTIVATIONS=34949
+CDC_CHECK_ID=10 ACTIVATIONS=34949
+CDC_CHECK_ID=11 ACTIVATIONS=8192
+CDC_CHECK_ID=12 ACTIVATIONS=26757
+CDC_CHECK_ID=13 ACTIVATIONS=34949
+CDC_CHECK_ID=14 ACTIVATIONS=34949
+CDC_CHECK_ID=15 ACTIVATIONS=34949
+CDC_CHECK_ID=16 ACTIVATIONS=9
+CDC_CHECK_TYPES=16
+CDC_CHECK_TYPES_ACTIVATED=16
+CDC_WRITE_CHECKS=293586
+CDC_READ_CHECKS=209703
+CDC_TOTAL_CHECKS=503289
+CDC_TOTAL_ERRORS=0
+WRITE_POINTER_ADVANCES=8192
+READ_POINTER_ADVANCES=8192
+WRITE_POINTER_HOLDS=40737
+READ_POINTER_HOLDS=26757
+WRITE_REJECTIONS=2881
+READ_REJECTIONS=2930
+WRITE_POINTER_WRAPS=256
+READ_POINTER_WRAPS=256
+WRITE_GRAY_TRANSITIONS=8192
+READ_GRAY_TRANSITIONS=8192
+WRITE_SYNC_UPDATES=8192
+READ_SYNC_UPDATES=7774
+WRITE_RESET_CHECKS=12
+READ_RESET_CHECKS=9
+GRAY_ENCODING=PASS
+SOURCE_GRAY_TRANSITIONS=PASS
+POINTER_PROGRESSION=PASS
+POINTER_STABILITY=PASS
+POINTER_WRAPAROUND=PASS
+SYNCHRONIZER_FUNCTIONAL_CHECKS=PASS
+FULL_EMPTY_REFERENCE=PASS
+CDC_RESET_CHECKS=PASS
+CDC_INTERNAL_RESULT=PASS
+U08_ASYNC_REPORT_COMPLETE=PASS
+ERROR: Unable to create coverage db dir at : D:Industrial_FIFO_Project
+esultsuvm_coverage_20261213_205431coverage_db
+Time: 489406005 ps  Iteration: 0  Process: /fifo_u08_async_tb/Initial74_333
+  File: D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431/integration_sources/fifo_u08_async_tb.sv
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 168.797 ; gain = 0.078
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 20:56:26 2026...

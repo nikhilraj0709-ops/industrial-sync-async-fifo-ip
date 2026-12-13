@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/rtl/fifo/sync_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/assertions/sync_fifo_assertions.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo_assertions
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/results/uvm/U08_A18_closure_20261213_210112/fifo_u08_a18_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_u08_a18_tb

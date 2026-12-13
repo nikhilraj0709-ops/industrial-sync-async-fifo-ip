@@ -1,0 +1,15 @@
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe fifo_u08_a18_tb -s fifo_u08_a18_snapshot -log elaboration.log 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_fifo_default
+Compiling module work.sync_fifo_assertions_default
+Compiling module work.fifo_u08_a18_tb
+Built simulation snapshot fifo_u08_a18_snapshot

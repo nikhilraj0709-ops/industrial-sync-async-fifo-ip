@@ -342,3 +342,39 @@ are available below.
 [Video documentation and integrity manifest](evidence/visual_validation/hardware_demonstration/README.md)
 
 <!-- FIFO_VIDEO_EVIDENCE_END -->
+
+---
+
+## UVM 1.2 Verification - v1.2.0
+
+The FIFO IP includes a structured SystemVerilog UVM
+verification environment with transaction-level stimulus,
+active/passive agents, independent-clock monitoring,
+reference scoreboards and reset-aware verification.
+
+| Qualification metric | Result |
+|---|---:|
+| Cumulative UVM scoreboard checks | 15,119,159 |
+| Main regression runs | 26/26 PASS |
+| Reset injections | 1,968 |
+| Reset-regression randomized items | 240,000 |
+| Defined functional coverage | 100% |
+| Combined SVA activation | 34/34 |
+| CDC procedural check types | 16/16 |
+| Qualified regression UVM errors/fatals | 0 |
+| Physical FPGA read/write operations | 44 million |
+
+### Verification resources
+
+- [UVM source code](uvm/)
+- [Verification architecture](docs/UVM_VERIFICATION.md)
+- [Detailed verification results](docs/UVM_RESULTS.md)
+- [Qualification evidence](evidence/uvm/)
+- [Regression runner](scripts/uvm/run_uvm_regression.ps1)
+
+Simulation check executions and physical FPGA operations
+are separate metrics.
+
+Formal verification is deferred. Existing SDF timing
+simulation limitations remain documented. The project
+is not represented as commercially production-certified IP.

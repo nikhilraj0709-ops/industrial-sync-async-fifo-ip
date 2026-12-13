@@ -1,0 +1,2 @@
+UVM_INFO D:/Industrial_FIFO_Project/uvm/foundation/fifo_u02_tb.sv(232) @ 21000: uvm_test_top [U02_SAMPLE] EDGE_SAMPLE cb_valid=0 cb_data=00 raw_valid=1 raw_data=a5
+UVM_INFO D:/Industrial_FIFO_Project/uvm/foundation/fifo_u02_tb.sv(249) @ 21000: uvm_test_top [U02_SAMPLE] DELAYED_SAMPLE cb_valid=0 cb_data=00 raw_valid=1 raw_data=a5

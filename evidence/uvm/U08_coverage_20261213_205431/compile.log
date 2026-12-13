@@ -1,0 +1,37 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_uvm_cfg_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_write_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_read_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_sync_status_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_reset_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_uvm_item_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/stimulus/fifo_uvm_sequencer_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/stimulus/fifo_uvm_sequence_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/stimulus/fifo_uvm_driver_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/checking/fifo_uvm_monitor_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/checking/fifo_uvm_scoreboard_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_agent_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_env_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_virtual_sequence_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/regression/fifo_uvm_fast_driver_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/regression/fifo_uvm_sync_regression_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/async_regression/fifo_uvm_async_regression_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/rtl/common/reset_synchronizer.sv" into library work
+INFO: [VRFC 10-311] analyzing module reset_synchronizer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/rtl/fifo/sync_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/rtl/fifo/async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/rtl/fifo/async_fifo_reset_safe.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo_reset_safe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/assertions/sync_fifo_assertions.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo_assertions
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/assertions/async_fifo_assertions.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo_assertions
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/assertions/async_fifo_cdc_checker.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo_cdc_checker
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431/integration_sources/fifo_u08_sync_coverage.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_u08_sync_coverage
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431/integration_sources/fifo_u08_sync_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_u08_sync_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/results/uvm/U08_coverage_20261213_205431/integration_sources/fifo_u08_async_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_u08_async_tb

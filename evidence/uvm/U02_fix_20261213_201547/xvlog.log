@@ -1,0 +1,8 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_uvm_cfg_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_write_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_read_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_sync_status_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_reset_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_uvm_item_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Industrial_FIFO_Project/uvm/foundation/fifo_u02_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_u02_tb

@@ -1,0 +1,14 @@
+U05 integrates the existing U03 stimulus components.
+U05 reuses the qualified U04 monitors and scoreboard.
+Two active agents and two passive agents are tested.
+Passive agents observe the same DUT interfaces.
+Virtual sequencer coordinates independent sequences.
+Original synchronous FIFO RTL is instantiated.
+No production RTL modifications are performed.
+Existing drivers retain their inter-item bubbles.
+Maximum-throughput qualification remains pending.
+Mid-transaction reset qualification remains pending.
+Asynchronous environment qualification remains pending.
+Native functional coverage remains pending.
+Formal verification remains deferred.
+No FPGA programming or GitHub changes performed.

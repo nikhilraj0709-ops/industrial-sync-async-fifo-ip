@@ -1,0 +1,25 @@
+U09 RESET-STRESS QUALIFICATION SCOPE
+
+Qualified:
+- Synchronous FIFO reset stress.
+- Asynchronous reset-safe FIFO reset stress.
+- Reset-aware UVM drivers and scoreboards.
+- Active write, read and concurrent traffic resets.
+- Reset occupancy coverage across all 17 levels.
+- Randomized reset injection.
+- Post-reset data integrity and stale-data checks.
+- Discarded-data and transaction accounting.
+- Independent clock configurations.
+- Previously qualified SVA activation: 34/34.
+
+Limitations:
+- Reset injections use controlled simulation phases.
+- Recovery completes between injected reset pulses.
+- Arbitrarily short reset glitches are not qualified.
+- Physical metastability is not simulated.
+- Formal verification remains deferred.
+- SDF timing simulation remains a documented limitation.
+- Existing FPGA hardware evidence is preserved.
+- No new FPGA hardware testing was performed.
+- Scoreboard checks represent check executions,
+  not unique tests or physical FPGA operations.

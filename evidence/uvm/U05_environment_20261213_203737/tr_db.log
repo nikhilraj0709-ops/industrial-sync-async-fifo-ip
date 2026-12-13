@@ -1,0 +1,8 @@
+  CREATE_STREAM @50000 {NAME:vseq T:Transactions SCOPE:uvm_test_top.env.vseqr STREAM:1221}
+  CREATE_STREAM @50000 {NAME:fill T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:1230}
+  CREATE_STREAM @450000 {NAME:drain T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:1962}
+  CREATE_STREAM @850000 {NAME:wd T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:2702}
+  CREATE_STREAM @850000 {NAME:rd T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:2704}
+  CREATE_STREAM @5970000 {NAME:wrandom T:Transactions SCOPE:uvm_test_top.env.wa.seqr STREAM:12962}
+  CREATE_STREAM @5970000 {NAME:rrandom T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:12964}
+  CREATE_STREAM @86620000 {NAME:final_drain T:Transactions SCOPE:uvm_test_top.env.ra.seqr STREAM:158016}

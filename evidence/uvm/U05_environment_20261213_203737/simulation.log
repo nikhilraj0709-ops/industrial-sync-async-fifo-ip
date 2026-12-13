@@ -1,0 +1,141 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Dec 13 20:38:15 2026
+# Process ID         : 6140
+# Current directory  : D:/Industrial_FIFO_Project/results/uvm/U05_environment_20261213_203737
+# Command line       : xsim.exe -log D:\Industrial_FIFO_Project\results\uvm\U05_environment_20261213_203737\simulation.log -mode tcl -source {xsim.dir/fifo_u05_snapshot/xsim_script.tcl}
+# Log file           : D:/Industrial_FIFO_Project/results/uvm/U05_environment_20261213_203737/simulation.log
+# Journal file       : D:/Industrial_FIFO_Project/results/uvm/U05_environment_20261213_203737\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 17329 MB
+#-----------------------------------------------------------
+source xsim.dir/fifo_u05_snapshot/xsim_script.tcl
+# xsim {fifo_u05_snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_u05_test...
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_env_pkg.sv(223) @ 0: uvm_test_top.env [U05] U05_ACTIVE_PASSIVE_TOPOLOGY=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_env_pkg.sv(229) @ 0: uvm_test_top.env [U05] U05_TLM_CONNECTIONS=PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               fifo_u05_test           -     @355 
+  env                      fifo_sync_env           -     @368 
+    passive_ra             fifo_read_agent         -     @430 
+      mon                  fifo_read_monitor       -     @610 
+        ap                 uvm_analysis_port       -     @619 
+    passive_wa             fifo_write_agent        -     @421 
+      mon                  fifo_write_monitor      -     @638 
+        ap                 uvm_analysis_port       -     @647 
+    ra                     fifo_read_agent         -     @412 
+      drv                  fifo_read_driver        -     @821 
+        rsp_port           uvm_analysis_port       -     @840 
+        seq_item_port      uvm_seq_item_pull_port  -     @830 
+      mon                  fifo_read_monitor       -     @664 
+        ap                 uvm_analysis_port       -     @673 
+      seqr                 fifo_read_sequencer     -     @684 
+        rsp_export         uvm_analysis_export     -     @693 
+        seq_item_export    uvm_seq_item_pull_imp   -     @811 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sb                     fifo_sync_scoreboard    -     @439 
+      read_imp             uvm_analysis_imp_rd     -     @458 
+      write_imp            uvm_analysis_imp_wr     -     @448 
+    vseqr                  fifo_virtual_sequencer  -     @468 
+      rsp_export           uvm_analysis_export     -     @477 
+      seq_item_export      uvm_seq_item_pull_imp   -     @595 
+      arbitration_queue    array                   0     -    
+      lock_queue           array                   0     -    
+      num_last_reqs        integral                32    'd1  
+      num_last_rsps        integral                32    'd1  
+    wa                     fifo_write_agent        -     @403 
+      drv                  fifo_write_driver       -     @1028
+        rsp_port           uvm_analysis_port       -     @1047
+        seq_item_port      uvm_seq_item_pull_port  -     @1037
+      mon                  fifo_write_monitor      -     @871 
+        ap                 uvm_analysis_port       -     @880 
+      seqr                 fifo_write_sequencer    -     @891 
+        rsp_export         uvm_analysis_export     -     @900 
+        seq_item_export    uvm_seq_item_pull_imp   -     @1018
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+--------------------------------------------------------------
+
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_virtual_sequence_pkg.sv(153) @ 850000: uvm_test_top.env.vseqr@@vseq [U05] U05_DIRECTED_BOUNDARY_SEQUENCE=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_uvm_virtual_sequence_pkg.sv(218) @ 86940000: uvm_test_top.env.vseqr@@vseq [U05] U05_VIRTUAL_SEQUENCE=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(203) @ 86975000: uvm_test_top [U05] U05_WRITE_ITEMS=2276
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(208) @ 86975000: uvm_test_top [U05] U05_READ_ITEMS=2292
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(213) @ 86975000: uvm_test_top [U05] U05_SCOREBOARD_CHECKS=158371
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(218) @ 86975000: uvm_test_top [U05] U05_PAIRED_CYCLES=8698
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(223) @ 86975000: uvm_test_top [U05] U05_ACCEPTED_WRITES=1827
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(228) @ 86975000: uvm_test_top [U05] U05_ACCEPTED_READS=1827
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(233) @ 86975000: uvm_test_top [U05] U05_DATA_COMPARISONS=1827
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(238) @ 86975000: uvm_test_top [U05] U05_OVERFLOW_EVENTS=19
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(243) @ 86975000: uvm_test_top [U05] U05_UNDERFLOW_EVENTS=45
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(248) @ 86975000: uvm_test_top [U05] U05_WRITE_REQUESTS=1846
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(253) @ 86975000: uvm_test_top [U05] U05_READ_REQUESTS=1872
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(259) @ 86975000: uvm_test_top [U05] U05_DRIVER_MONITOR_ACCOUNTING=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(265) @ 86975000: uvm_test_top [U05] U05_PASSIVE_MONITOR_ACCOUNTING=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(271) @ 86975000: uvm_test_top [U05] U05_DATA_ACCOUNTING=PASS
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(277) @ 86975000: uvm_test_top [U05] U05_OCCUPANCY_LEVELS=17/17
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(283) @ 86975000: uvm_test_top [U05] U05_FINAL_QUEUE=0
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(289) @ 86975000: uvm_test_top [U05] U05_SCOREBOARD_MISMATCHES=0
+UVM_INFO D:/Industrial_FIFO_Project/uvm/environment/fifo_u05_tb.sv(295) @ 86975000: uvm_test_top [U05] U05_END_TO_END_INTEGRATION=PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 86975000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 86975000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   27
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[U05]    22
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 86975002 ps : File "C:\\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 20:38:18 2026...

@@ -3,3 +3,10 @@
 
 # FPGA bitstreams are binary.
 *.bit binary
+
+# v1.2.0 qualified UVM artifacts: preserve exact bytes
+uvm/** -text
+evidence/uvm/** -text
+scripts/uvm/** -text
+docs/UVM_VERIFICATION.md -text
+docs/UVM_RESULTS.md -text
