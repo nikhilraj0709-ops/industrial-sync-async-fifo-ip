@@ -233,3 +233,36 @@ and FPGA validation system.
 
 These diagrams are conceptual illustrations, not
 tool-generated synthesized netlist schematics.
+
+<!-- ENGINEERING_V1_1_START -->
+
+## Engineering Evidence Update - v1.1.0 Candidate
+
+The expanded engineering evidence includes:
+
+- 223,575 functional scoreboard checks.
+- 34 activated SystemVerilog assertions.
+- Zero reported scoreboard and assertion failures.
+- 100% defined functional coverage.
+- 44 million accepted FPGA FIFO read/write operations.
+- 11 successful hardware runs.
+- 10 successful hardware reset regression runs.
+- Original FPGA BIST timing closure.
+- Manual diagnostic FPGA bitstream.
+- CDC and physical implementation reports.
+- Documented engineering limitations.
+
+### Detailed Evidence
+
+- [Consolidated verification results](evidence/engineering_v1_1/VERIFICATION_RESULTS.md)
+- [Engineering evidence directory](evidence/engineering_v1_1/)
+- [Evidence integrity manifest](evidence/engineering_v1_1/evidence_manifest.csv)
+- [Qualification scope](evidence/engineering_v1_1/README.md)
+
+The original v1.0.0 release is preserved.
+
+UVM, formal verification, SDF timing startup closure,
+experimental ILA hold closure and additional hardware
+qualification remain separate engineering milestones.
+
+<!-- ENGINEERING_V1_1_END -->

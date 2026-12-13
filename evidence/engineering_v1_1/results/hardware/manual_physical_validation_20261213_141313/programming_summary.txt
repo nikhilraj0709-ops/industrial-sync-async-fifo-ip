@@ -1,0 +1,20 @@
+========================================
+ STEP M09B - FINAL PROGRAMMING SUMMARY
+========================================
+
+Vivado tool check     : PASS
+Bitstream integrity   : PASS
+JTAG target detection : PASS
+JTAG target selection : PASS
+FPGA device check     : PASS
+FPGA programming      : PASS
+Bitstream modified    : NO
+Production RTL changed: NO
+Synthesis repeated    : NO
+Implementation repeated: NO
+Flash modified        : NO
+Physical experiments  : PENDING
+SHA256                : 2CCE04FB0E013998518B2E38BB10F5F5E60B233BC7692888CB71BC8FB26E8222
+Evidence directory    : D:\Industrial_FIFO_Project\results\hardware\manual_physical_validation_20261213_141313
+
+STEP M09B: PASS

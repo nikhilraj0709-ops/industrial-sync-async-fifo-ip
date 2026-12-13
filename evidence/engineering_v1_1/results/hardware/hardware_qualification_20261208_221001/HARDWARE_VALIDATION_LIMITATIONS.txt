@@ -1,0 +1,33 @@
+FIFO IP - CONTROLLED LABORATORY VALIDATION
+
+Target: Spartan-7 Boolean Board
+Part: xc7s50csga324-1
+System clock: 100 MHz
+Read clock: 50 MHz
+UART: 115200 baud, 8N1
+
+Verified evidence:
+- RTL functional regressions passed.
+- Million-transfer BIST simulations passed.
+- Static timing closure passed.
+- Post-route functional simulation passed.
+- Bitstream generation passed.
+
+Known limitations:
+- SDF functional startup remains unresolved.
+- Startup counter and reset signals became unknown
+  during timing simulation.
+- Formal verification remains deferred.
+- Physical reset glitch immunity is not proven.
+- Actual FPGA validation remains pending.
+- Both board clocks originate from the same MMCM.
+- Full independent-clock hardware validation is not claimed.
+- Clean source-to-bitstream rebuild remains pending.
+- Candidate reset-controller RTL is not promoted.
+
+This candidate is intended only for controlled
+laboratory validation on the specified board.
+It is not a fully signed-off production release.
+
+Use volatile JTAG programming only.
+Do not program configuration flash.
